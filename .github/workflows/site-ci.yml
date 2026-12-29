@@ -1,0 +1,31 @@
+name: Static site
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: site
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      NODE_USE_SYSTEM_CA: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/install
+      - run: npm run verify
+      - run: node scripts/check-lab.mjs
+      - run: node scripts/check-film.mjs
+      - name: Check each page and viewport
+        run: |
+          for route in / /facts/ /lab/ /lab/lake/ /paper/ /about/ /404; do
+            for preset in mobile desktop; do
+              npm run audit -- --route="$route" --preset="$preset"
+              if [ "$route" != /404 ]; then
+                npm run audit -- --route="$route" --preset="$preset" --only=lighthouse
+              fi
+            done
+          done

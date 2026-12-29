@@ -1,0 +1,10 @@
+---
+import profile from '../data/relief_profile.json';
+const {part=0,parts=1}=Astro.props;
+const final=profile.samples.length-1;
+const start=Math.round(final*part/parts),end=Math.round(final*(part+1)/parts);
+const section=profile.samples.slice(start,end+1);
+const max=Math.max(...profile.samples.map(p=>p.meters));
+const points=section.map((p,i)=>[1000*i/(section.length-1),98-94*p.meters/max].join(',')).join(' ');
+---
+<figure class="profile"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" role="img"><title>From the plains to the crest, part {part+1}</title><desc>Ground elevation along {profile.longitude.toFixed(2)} degrees east. This part starts at {section[0].meters} metres and ends at {section.at(-1)!.meters} metres. Heights share a scale across the story.</desc><polygon points={'0,100 '+points+' 1000,100'}/><polyline points={points}/></svg><figcaption><span>{section[0].lat.toFixed(2)}° N · {section[0].meters.toLocaleString('en-US')} m</span><span>{profile.longitude.toFixed(2)}° E · SRTM transect</span><span>{section.at(-1)!.lat.toFixed(2)}° N · {section.at(-1)!.meters.toLocaleString('en-US')} m</span></figcaption><details><summary>Heights along this section</summary><div class="table-wrap"><table><caption>Ground samples, south to north</caption><thead><tr><th>Latitude</th><th>Elevation in metres</th></tr></thead><tbody>{section.map(p=><tr><td>{p.lat.toFixed(3)}° N</td><td>{p.meters}</td></tr>)}</tbody></table></div></details></figure>

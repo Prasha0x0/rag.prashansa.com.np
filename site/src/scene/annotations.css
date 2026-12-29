@@ -1,0 +1,132 @@
+.relief-notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+  color: #fff3dc;
+  font:
+    500 14px/1.36 Manrope,
+    system-ui,
+    sans-serif;
+}
+.relief-notes [hidden],
+.relief-notes[hidden] {
+  display: none !important;
+}
+.relief-notes > * {
+  position: absolute;
+  margin: 0;
+}
+.relief-sentence,
+.relief-answer {
+  left: 50%;
+  width: min(44%, 36rem);
+  border-left: 2px solid #f5bc69;
+  background: #121b2df2;
+  padding: 0.72em 0.95em;
+  color: #fff4da;
+}
+.relief-sentence {
+  top: 36%;
+  text-wrap: balance;
+  font:
+    450 clamp(20px, 2.45cqw, 40px)/1.35 Newsreader,
+    Georgia,
+    serif;
+}
+.relief-sentence:lang(ne) {
+  font-family: Tiro, "Tiro Devanagari Hindi", serif;
+}
+.relief-answer {
+  top: 24%;
+  font-size: 14px;
+  pointer-events: auto;
+  overflow: auto;
+}
+.relief-answer p {
+  font:
+    450 clamp(18px, 1.85cqw, 29px)/1.24 Newsreader,
+    Georgia,
+    serif;
+  margin: 0.27em 0;
+}
+.relief-answer a {
+  color: #ffe1ac;
+  display: inline-block;
+  line-height: 1.6;
+}
+.relief-ranks {
+  inset: 0;
+}
+.relief-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  background: #101928ed;
+  border-top: 1px solid #e9be78;
+  text-align: center;
+  color: #fff5df;
+  white-space: nowrap;
+}
+.relief-tick b {
+  font-size: clamp(12px, 0.94cqw, 16px);
+  font-weight: 620;
+}
+.relief-tick small {
+  display: block;
+  color: #ffdfa1;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.register-label {
+  left: 40%;
+  bottom: calc(var(--free-bottom) + 42px);
+  color: #ffe8bc;
+  background: #121a2bee;
+  padding: 1px 6px;
+  letter-spacing: 0.045em;
+  font-size: 11px;
+}
+.compact-relief .register-label {
+  left: 5%;
+  bottom: calc(var(--free-bottom) + 40px);
+}
+.relief-notes:not(.still-notes) .relief-tick {
+  transform:none;
+  width:max-content;
+  max-width:min(11rem, 32%);
+  white-space:normal;
+  line-height:1.15;
+  padding:3px 5px;
+}
+.compact-relief .relief-tick b {
+  font-size: 12px;
+  line-height: 1.12;
+  display: block;
+}
+.compact-relief .relief-tick small {
+  font-size: 11px;
+  margin-top: 3px;
+}
+.compact-relief .relief-sentence,
+.compact-relief .relief-answer {
+  left: 5%;
+  width: 90%;
+  top: calc(var(--free-top) + 12px);
+}
+.compact-relief .relief-answer p {
+  font-size: clamp(16px, 4.5cqw, 22px);
+}
+
+.relief-tick:first-child {
+  border-top: 2px solid #ffd78f;
+  background: #352719f5;
+}
+.relief-answer {
+  border-left: 4px solid #ffd78f;
+}
+.relief-answer > small {
+  color: #ffdfa1;
+  font-weight: 700;
+}

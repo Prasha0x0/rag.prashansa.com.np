@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software when you use it."
+title: Ask Nepal
+type: software
+license: MIT
+authors:
+  - family-names: Tuladhar
+    given-names: Prashansa
+repository-code: https://github.com/Prasha0x0/rag.prashansa.com.np

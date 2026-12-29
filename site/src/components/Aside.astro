@@ -1,0 +1,6 @@
+<div class="with-note"><div><slot/></div><aside><slot name="note"/></aside></div>
+<style>
+.with-note{max-width:64rem;margin:clamp(40px,7vw,80px) auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,40rem) minmax(10rem,16rem);align-items:baseline;gap:clamp(20px,5vw,64px)}
+aside{border-top:2px solid var(--accent);padding-top:12px;color:var(--muted);font-size:.92rem}
+@media(max-width:700px){.with-note{grid-template-columns:1fr}}
+</style>

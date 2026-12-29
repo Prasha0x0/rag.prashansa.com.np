@@ -1,0 +1,159 @@
+method,question_id,question,group,gold_ids,rank,nearest_ids,score,refused
+bm25,reworded-001,In which part of Asia would I find Nepal?,reworded,[1],83,"[24, 134, 124]",8.399215403476017,True
+bm25,reworded-002,Which city serves as the seat of Nepal's government?,reworded,[2],45,"[53, 170, 15]",10.708542545156158,True
+bm25,reworded-004,Who are Nepal's neighbours across its international boundaries?,reworded,"[1, 4]",110,"[133, 197, 181]",8.353430083131933,True
+bm25,reworded-011,"If I counted every district in Nepal, how many would I get?",reworded,[11],4,"[24, 176, 131]",17.567183971985454,False
+bm25,reworded-023,What do people call the low plains in Nepal's south?,reworded,"[9, 23]",1,"[9, 199, 1]",9.379390407560784,True
+bm25,reworded-026,Which ruler from Gorkha began to bring the kingdoms together?,reworded,[26],12,"[29, 77, 4]",10.771668323250701,True
+bm25,reworded-035,Could political parties compete under the Panchayat system?,reworded,[35],1,"[35, 36, 186]",12.144589144900555,True
+bm25,reworded-036,What political change did the protesters of 1990 bring about?,reworded,[36],4,"[33, 97, 28]",8.972549046416905,True
+bm25,reworded-041,When did voters first elect an assembly to draw up a constitution?,reworded,[41],1,"[41, 40, 42]",12.837654967225237,True
+bm25,reworded-043,Where was the epicentre of the major April 2015 quake?,reworded,[43],1,"[43, 14, 49]",8.943978805215465,True
+bm25,reworded-044,Did Nepal ever come under formal colonial rule?,reworded,[44],4,"[33, 28, 145]",8.391500008400751,True
+bm25,reworded-045,When did Nepal become a UN member?,reworded,[45],1,"[45, 181, 18]",8.617226247006771,True
+bm25,reworded-046,What traces did the Lichhavi rulers leave in the valley?,reworded,[46],13,"[48, 27, 45]",9.741672867768353,True
+bm25,reworded-049,Which place is associated with the birth of Siddhartha Gautama?,reworded,"[49, 68, 73]",1,"[49, 73, 99]",14.107779995841724,True
+bm25,reworded-052,Which office holds the ceremonial leadership of the state?,reworded,[52],1,"[52, 38, 53]",8.183287609264621,True
+bm25,reworded-053,Which office directs the executive branch?,reworded,[53],1,"[53, 173, 38]",9.578030332462326,True
+bm25,reworded-057,Where does a final judicial appeal go in Nepal?,reworded,[57],95,"[196, 51, 77]",8.10013048413974,True
+bm25,reworded-058,Which language does the federal government use officially?,reworded,[58],4,"[51, 20, 53]",11.314950521408257,True
+bm25,reworded-059,How would I recognise the Nepali flag from its outline?,reworded,[59],2,"[24, 59, 124]",8.392954709867386,True
+bm25,reworded-060,What is the title of the song used as Nepal's anthem?,reworded,[60],1,"[60, 113, 118]",13.903993521768964,True
+bm25,reworded-061,Which blossom represents the country as a national symbol?,reworded,[61],18,"[76, 80, 194]",8.134112024372588,True
+bm25,reworded-062,Which bird serves as Nepal's national emblem among birds?,reworded,[62],1,"[62, 136, 194]",12.509656879169318,True
+bm25,reworded-063,Which animal has national status in Nepal?,reworded,[63],1,"[63, 127, 194]",12.460203587040073,True
+bm25,reworded-066,Which faith has the most followers in Nepal?,reworded,"[66, 67]",10,"[118, 121, 54]",5.9204659874459145,True
+bm25,reworded-067,Does the constitution describe Nepal as secular?,reworded,"[67, 69]",1,"[67, 51, 69]",11.557138311287883,True
+bm25,reworded-068,Which communities in Nepal have strong Buddhist traditions?,reworded,[68],1,"[68, 92, 194]",13.064028979710017,True
+bm25,reworded-079,What kinds of clothing have women traditionally worn in Nepal?,reworded,[79],1,"[79, 90, 86]",11.260237418148574,True
+bm25,reworded-087,During which celebration do Nepali families observe Bhai Tika?,reworded,[88],1,"[88, 87, 122]",9.123805782069073,True
+bm25,reworded-088,When do people celebrate by throwing coloured powder?,reworded,[89],1,"[89, 12, 82]",11.582274132760906,True
+bm25,reworded-096,When is the sacred thread traditionally replaced?,reworded,[97],1,"[97, 196, 63]",8.935518373900662,True
+bm25,reworded-099,What occasion marks the beginning of Magh?,reworded,[100],1,"[100, 94, 75]",6.2027409951641275,True
+bm25,reworded-101,What does a typical plate of dal bhat contain?,reworded,[102],1,"[102, 51, 77]",9.982736572493085,True
+bm25,reworded-107,What sweet filling is traditionally tucked into a yomari?,reworded,[108],1,"[108, 104, 109]",10.411958865945095,True
+bm25,reworded-108,What might be brewed with milk to make chiya?,reworded,[109],1,"[109, 114, 108]",14.380015883127928,True
+bm25,reworded-111,Which Himalayan dish consists of noodles in broth?,reworded,[112],5,"[102, 84, 62]",6.715263321969549,True
+bm25,reworded-113,How is meat preserved to make sukuti?,reworded,[114],1,"[114, 104, 107]",12.27650815122561,True
+bm25,reworded-115,Which sweet dish combines yoghurt with nuts and spices?,reworded,[116],8,"[158, 114, 102]",9.038944170289883,True
+bm25,reworded-119,How many residents did the 2021 census count nationwide?,reworded,[120],5,"[83, 117, 131]",12.472384366377613,True
+bm25,reworded-120,Which mother tongue ranked just behind Nepali in the 2021 census?,reworded,[121],2,"[118, 121, 117]",15.601458150199257,False
+bm25,nepali-001,नेपालीमा कसैलाई आभार व्यक्त गर्दा के भनिन्छ?,nepali,[122],121,"[1, 2, 3]",0.0,True
+bm25,nepali-002,विक्रम संवत् २०८३ साल इस्वी संवत्‌को कुन मितिमा सुरु भयो?,nepali,[123],122,"[1, 2, 3]",0.0,True
+bm25,nepali-004,सन् २०२६ मा नेपाल सरकारले सरकारी कार्यालयका लागि कुन-कुन दिन साप्ताहिक बिदा तोक्यो?,nepali,[125],124,"[1, 2, 3]",0.0,True
+bm25,nepali-007,नेपालको पहिलो राष्ट्रिय निकुञ्ज कुन हो?,nepali,[128],127,"[1, 2, 3]",0.0,True
+bm25,nepali-009,सगरमाथा क्षेत्रको संरक्षण गर्ने राष्ट्रिय निकुञ्ज कुन हो?,nepali,[130],129,"[1, 2, 3]",0.0,True
+bm25,nepali-013,नेपालमा हाब्रे कस्तो वनमा बस्छ?,nepali,[134],133,"[1, 2, 3]",0.0,True
+bm25,nepali-014,घडियालको लामो र साँघुरो थुतुनो के समात्न अनुकूल छ?,nepali,[135],134,"[1, 2, 3]",0.0,True
+bm25,nepali-015,सन् २०२५ को आधिकारिक सूचीमा नेपालका कति प्रजातिका चरा छन्?,nepali,[136],135,"[1, 2, 3]",0.0,True
+bm25,nepali-017,रारा ताल कुन जिल्लामा पर्छ?,nepali,"[16, 138]",16,"[1, 2, 3]",0.0,True
+bm25,nepali-018,अर्नाका लागि प्रसिद्ध वन्यजन्तु आरक्ष कुन हो?,nepali,[139],138,"[1, 2, 3]",0.0,True
+bm25,nepali-021,सगरमाथाको पहिलो प्रमाणित सफल आरोहण कुन सालमा भएको थियो?,nepali,"[141, 142]",140,"[1, 2, 3]",0.0,True
+bm25,nepali-023,सगरमाथा चढ्ने पहिलो नेपाली महिला को हुन्?,nepali,[144],143,"[1, 2, 3]",0.0,True
+bm25,nepali-025,नेपालतर्फको सगरमाथा आधार शिविर जाने पदयात्रा प्रायः कहाँबाट सुरु हुन्छ?,nepali,[146],145,"[1, 2, 3]",0.0,True
+bm25,nepali-026,नेपालतर्फको सगरमाथा आधार शिविर समुद्री सतहबाट कति माथि छ?,nepali,[147],146,"[1, 2, 3]",0.0,True
+bm25,nepali-028,थोराङ ला भञ्ज्याङको उचाइ कति छ?,nepali,[149],148,"[1, 2, 3]",0.0,True
+bm25,nepali-035,हनुमानढोका दरबार कुन दरबार क्षेत्रमा पर्छ?,nepali,"[75, 156]",74,"[1, 2, 3]",0.0,True
+bm25,nepali-036,कृष्ण मन्दिर र पाटन सङ्ग्रहालय कुन दरबार क्षेत्रमा छन्?,nepali,[157],156,"[1, 2, 3]",0.0,True
+bm25,nepali-040,पर्यटकहरू बिहान नगरकोटमा के हेर्न जान्छन्?,nepali,[161],160,"[1, 2, 3]",0.0,True
+bm25,nepali-041,तनहुँको पहाडमा रहेको पुरानो नेवार व्यापारिक बस्ती कुन हो?,nepali,[162],161,"[1, 2, 3]",0.0,True
+bm25,nepali-042,जानकी मन्दिर कुन सहरमा छ?,nepali,[163],162,"[1, 2, 3]",0.0,True
+bm25,nepali-043,मुक्तिनाथमा कति वटा पानीका धारा छन्?,nepali,[164],163,"[1, 2, 3]",0.0,True
+bm25,nepali-044,सगरमाथातर्फ जाने पदयात्रीहरू उचाइमा बानी पर्न प्रायः कुन बजारमा रोकिन्छन्?,nepali,[165],164,"[1, 2, 3]",0.0,True
+bm25,nepali-047,काठमाडौंको कुन टोल पदयात्राका सामान पाइने पसल र होटलका लागि चिनिन्छ?,nepali,[168],167,"[1, 2, 3]",0.0,True
+bm25,nepali-048,गोसाइँकुण्ड कुन देवताले बनाएको भन्ने धार्मिक मान्यता छ?,nepali,[169],168,"[1, 2, 3]",0.0,True
+bm25,nepali-049,काठमाडौंको एउटा ऐतिहासिक नाम के हो?,nepali,[170],169,"[1, 2, 3]",0.0,True
+bm25,nepali-052,नेपालको केन्द्रीय बैंकको नाम के हो?,nepali,[173],172,"[1, 2, 3]",0.0,True
+bm25,nepali-054,विश्व बैंकका अनुसार सन् २०२५ मा विदेशबाट नेपालमा पठाइएको रकम कुल गार्हस्थ्य उत्पादनको करिब कति प्रतिशत थियो?,nepali,[175],174,"[1, 2, 3]",0.0,True
+bm25,nepali-055,सन् २०२५ मा नेपालले अन्तर्राष्ट्रिय पर्यटकको कति आगमन दर्ता गर्‍यो?,nepali,[176],175,"[1, 2, 3]",0.0,True
+bm25,nepali-058,नेपालले उत्पादन गरेको बिजुली कुन-कुन देशमा निर्यात गर्छ?,nepali,[179],178,"[1, 2, 3]",0.0,True
+bm25,nepali-059,काठमाडौंको अन्तर्राष्ट्रिय विमानस्थलको नाम के हो?,nepali,[180],179,"[1, 2, 3]",0.0,True
+bm25,romanised-001,Lumbini najikko antarrastriya bimansthal kun ho?,romanised,[182],4,"[73, 10, 49]",4.601023429575813,True
+bm25,romanised-004,2021 ko janaganana anusar Nepal ma 5 barsa ra mathika manchheko saksharata dar kati thiyo?,romanised,[186],8,"[66, 147, 149]",6.145901351923295,True
+bm25,romanised-005,Ramayan lai Nepali bhasama anuwad garne kabi ko hun?,romanised,[187],12,"[119, 172, 7]",3.4492895733314217,True
+bm25,romanised-006,Muna Madan kasle lekheka hun?,romanised,[188],1,"[188, 190, 1]",10.14203800377519,True
+bm25,romanised-007,Nepal ko pahilo nirwachit pradhanmantri ko hun?,romanised,"[34, 189]",50,"[62, 183, 64]",0.8740125660830642,True
+bm25,romanised-009,Madal bhaneko kasto baja ho?,romanised,[191],1,"[191, 1, 2]",7.70067868580082,True
+bm25,romanised-017,Nepal ma ambulance bolauna kun number ma phone garne?,romanised,[199],1,"[199, 62, 183]",5.890536169897811,True
+bm25,romanised-020,Nepal ko rastriya phool lai ke bhaninchha?,romanised,[61],13,"[190, 60, 62]",6.251205172522655,True
+bm25,no_answer-001,What is today's water temperature at Phewa Lake?,no_answer,[],0,"[160, 138, 159]",16.98057605478805,False
+bm25,no_answer-004,How much snow fell at Everest Base Camp yesterday?,no_answer,[],0,"[147, 146, 122]",18.9409648484054,False
+bm25,no_answer-008,How long is the runway at Pokhara International Airport?,no_answer,[],0,"[181, 182, 180]",16.724004199966064,False
+bm25,no_answer-026,What is the seating capacity of the Supreme Court's largest courtroom?,no_answer,[],0,"[57, 178, 2]",18.374669361119548,False
+bm25,no_answer-028,What font is used on the sign outside the central bank in Kathmandu?,no_answer,[],0,"[173, 165, 134]",17.911715934966306,False
+small,reworded-002,Which city serves as the seat of Nepal's government?,reworded,[2],4,"[51, 53, 56]",0.8569504022598267,False
+small,reworded-023,What do people call the low plains in Nepal's south?,reworded,"[9, 23]",2,"[8, 23, 9]",0.8343940377235413,False
+small,reworded-033,How did the Rana family's hold on government come to an end?,reworded,[33],2,"[31, 33, 32]",0.8676401972770691,False
+small,reworded-052,Which office holds the ceremonial leadership of the state?,reworded,[52],1,"[52, 53, 54]",0.7949888706207275,True
+small,reworded-053,Which office directs the executive branch?,reworded,[53],1,"[53, 52, 173]",0.7877322435379028,True
+small,reworded-086,At which autumn festival do elders give tika to younger relatives?,reworded,[87],6,"[98, 99, 88]",0.8215138912200928,False
+small,reworded-087,During which celebration do Nepali families observe Bhai Tika?,reworded,[88],16,"[94, 101, 80]",0.8083070516586304,False
+small,reworded-088,When do people celebrate by throwing coloured powder?,reworded,[89],2,"[98, 89, 88]",0.8071208596229553,False
+small,reworded-096,When is the sacred thread traditionally replaced?,reworded,[97],1,"[97, 123, 87]",0.7940444946289062,True
+small,reworded-100,In which Nepali month does the Bikram Sambat year begin?,reworded,[101],2,"[123, 101, 124]",0.9008891582489014,False
+small,reworded-111,Which Himalayan dish consists of noodles in broth?,reworded,[112],3,"[102, 106, 112]",0.8376244306564331,False
+small,reworded-115,Which sweet dish combines yoghurt with nuts and spices?,reworded,[116],1,"[116, 108, 113]",0.7950165867805481,True
+small,reworded-120,Which mother tongue ranked just behind Nepali in the 2021 census?,reworded,[121],3,"[118, 117, 121]",0.9063969850540161,False
+small,nepali-002,विक्रम संवत् २०८३ साल इस्वी संवत्‌को कुन मितिमा सुरु भयो?,nepali,[123],1,"[123, 141, 101]",0.7927449941635132,True
+small,nepali-007,नेपालको पहिलो राष्ट्रिय निकुञ्ज कुन हो?,nepali,[128],2,"[61, 128, 34]",0.7875158190727234,True
+small,nepali-013,नेपालमा हाब्रे कस्तो वनमा बस्छ?,nepali,[134],5,"[62, 129, 61]",0.8108721971511841,False
+small,nepali-014,घडियालको लामो र साँघुरो थुतुनो के समात्न अनुकूल छ?,nepali,[135],35,"[149, 78, 107]",0.7884379625320435,True
+small,nepali-018,अर्नाका लागि प्रसिद्ध वन्यजन्तु आरक्ष कुन हो?,nepali,[139],1,"[139, 63, 129]",0.7851702570915222,True
+small,nepali-021,सगरमाथाको पहिलो प्रमाणित सफल आरोहण कुन सालमा भएको थियो?,nepali,"[141, 142]",2,"[144, 141, 143]",0.7919043898582458,True
+small,nepali-042,जानकी मन्दिर कुन सहरमा छ?,nepali,[163],1,"[163, 158, 70]",0.7907571196556091,True
+small,nepali-044,सगरमाथातर्फ जाने पदयात्रीहरू उचाइमा बानी पर्न प्रायः कुन बजारमा रोकिन्छन्?,nepali,[165],1,"[165, 143, 146]",0.7958352565765381,True
+small,romanised-001,Lumbini najikko antarrastriya bimansthal kun ho?,romanised,[182],38,"[190, 68, 187]",0.8007876873016357,False
+small,romanised-004,2021 ko janaganana anusar Nepal ma 5 barsa ra mathika manchheko saksharata dar kati thiyo?,romanised,[186],7,"[120, 11, 45]",0.8465583324432373,False
+small,romanised-005,Ramayan lai Nepali bhasama anuwad garne kabi ko hun?,romanised,[187],8,"[64, 101, 37]",0.837936520576477,False
+small,romanised-007,Nepal ko pahilo nirwachit pradhanmantri ko hun?,romanised,"[34, 189]",9,"[64, 37, 10]",0.8343682289123535,False
+small,romanised-009,Madal bhaneko kasto baja ho?,romanised,[191],17,"[187, 122, 101]",0.7975363731384277,True
+small,romanised-016,Visa on arrival pauna yogya bideshi paryatakle Tribhuvan bimansthalmai paryatak visa pauna sakchhan?,romanised,[198],4,"[180, 5, 187]",0.808430016040802,False
+small,romanised-020,Nepal ko rastriya phool lai ke bhaninchha?,romanised,[61],6,"[173, 64, 60]",0.8446639776229858,False
+small,no_answer-001,What is today's water temperature at Phewa Lake?,no_answer,[],0,"[160, 16, 159]",0.8547366261482239,False
+small,no_answer-004,How much snow fell at Everest Base Camp yesterday?,no_answer,[],0,"[147, 146, 144]",0.8405288457870483,False
+small,no_answer-005,How many steps are there on the main stairway up to Swayambhunath?,no_answer,[],0,"[72, 71, 164]",0.8403236865997314,False
+small,no_answer-006,Which lake in Nepal sits at the greatest elevation?,no_answer,[],0,"[138, 16, 6]",0.8676756024360657,False
+small,no_answer-007,How many seats are available on tomorrow's first flight to Lukla?,no_answer,[],0,"[155, 180, 182]",0.8300178647041321,False
+small,no_answer-008,How long is the runway at Pokhara International Airport?,no_answer,[],0,"[181, 159, 155]",0.8670756816864014,False
+small,no_answer-011,How many visitors entered Bardia National Park last Thursday?,no_answer,[],0,"[129, 176, 131]",0.8140893578529358,False
+small,no_answer-014,How many looms produce Dhaka topi fabric in Palpa?,no_answer,[],0,"[80, 78, 158]",0.8527897596359253,False
+small,no_answer-020,How many madal makers worked in Bhaktapur last year?,no_answer,[],0,"[158, 47, 191]",0.8107914924621582,False
+small,no_answer-024,What is the serial number of the first Nepali rupee note?,no_answer,[],0,"[172, 171, 124]",0.8478066325187683,False
+small,no_answer-026,What is the seating capacity of the Supreme Court's largest courtroom?,no_answer,[],0,"[57, 54, 149]",0.8123841285705566,False
+small,no_answer-028,What font is used on the sign outside the central bank in Kathmandu?,no_answer,[],0,"[173, 156, 75]",0.8105921745300293,False
+small,no_answer-055,What is the longest river in Argentina?,no_answer,[],0,"[15, 22, 14]",0.8139911890029907,False
+large,reworded-053,Which office directs the executive branch?,reworded,[53],1,"[53, 52, 31]",0.7739399671554565,True
+large,reworded-086,At which autumn festival do elders give tika to younger relatives?,reworded,[87],3,"[88, 90, 87]",0.7907590866088867,False
+large,reworded-087,During which celebration do Nepali families observe Bhai Tika?,reworded,[88],2,"[94, 88, 90]",0.8224723935127258,False
+large,reworded-100,In which Nepali month does the Bikram Sambat year begin?,reworded,[101],2,"[123, 101, 124]",0.8866075873374939,False
+large,reworded-120,Which mother tongue ranked just behind Nepali in the 2021 census?,reworded,[121],2,"[118, 121, 117]",0.879003643989563,False
+large,nepali-013,नेपालमा हाब्रे कस्तो वनमा बस्छ?,nepali,[134],1,"[134, 139, 62]",0.7617069482803345,True
+large,nepali-014,घडियालको लामो र साँघुरो थुतुनो के समात्न अनुकूल छ?,nepali,[135],2,"[78, 135, 154]",0.763629674911499,True
+large,nepali-018,अर्नाका लागि प्रसिद्ध वन्यजन्तु आरक्ष कुन हो?,nepali,[139],2,"[140, 139, 128]",0.7754702568054199,True
+large,nepali-021,सगरमाथाको पहिलो प्रमाणित सफल आरोहण कुन सालमा भएको थियो?,nepali,"[141, 142]",2,"[144, 141, 142]",0.7885298728942871,False
+large,nepali-035,हनुमानढोका दरबार कुन दरबार क्षेत्रमा पर्छ?,nepali,"[75, 156]",1,"[156, 75, 157]",0.7728953957557678,True
+large,nepali-041,तनहुँको पहाडमा रहेको पुरानो नेवार व्यापारिक बस्ती कुन हो?,nepali,[162],2,"[165, 162, 85]",0.793636679649353,False
+large,nepali-042,जानकी मन्दिर कुन सहरमा छ?,nepali,[163],1,"[163, 164, 72]",0.7712439298629761,True
+large,nepali-043,मुक्तिनाथमा कति वटा पानीका धारा छन्?,nepali,[164],1,"[164, 74, 127]",0.7782588005065918,True
+large,romanised-001,Lumbini najikko antarrastriya bimansthal kun ho?,romanised,[182],13,"[73, 94, 190]",0.7778748869895935,True
+large,romanised-004,2021 ko janaganana anusar Nepal ma 5 barsa ra mathika manchheko saksharata dar kati thiyo?,romanised,[186],3,"[120, 83, 186]",0.8180293440818787,False
+large,romanised-005,Ramayan lai Nepali bhasama anuwad garne kabi ko hun?,romanised,[187],4,"[58, 60, 119]",0.796597957611084,False
+large,romanised-006,Muna Madan kasle lekheka hun?,romanised,[188],1,"[188, 191, 87]",0.7767442464828491,True
+large,romanised-007,Nepal ko pahilo nirwachit pradhanmantri ko hun?,romanised,"[34, 189]",7,"[40, 53, 26]",0.7966338396072388,False
+large,romanised-009,Madal bhaneko kasto baja ho?,romanised,[191],3,"[99, 91, 191]",0.7668198943138123,True
+large,romanised-020,Nepal ko rastriya phool lai ke bhaninchha?,romanised,[61],3,"[60, 190, 61]",0.8031631708145142,False
+large,no_answer-001,What is today's water temperature at Phewa Lake?,no_answer,[],0,"[160, 16, 159]",0.8515336513519287,False
+large,no_answer-004,How much snow fell at Everest Base Camp yesterday?,no_answer,[],0,"[147, 146, 24]",0.8388389348983765,False
+large,no_answer-005,How many steps are there on the main stairway up to Swayambhunath?,no_answer,[],0,"[72, 164, 71]",0.8182451128959656,False
+large,no_answer-006,Which lake in Nepal sits at the greatest elevation?,no_answer,[],0,"[138, 6, 25]",0.8467782735824585,False
+large,no_answer-007,How many seats are available on tomorrow's first flight to Lukla?,no_answer,[],0,"[155, 182, 143]",0.826833188533783,False
+large,no_answer-008,How long is the runway at Pokhara International Airport?,no_answer,[],0,"[181, 155, 159]",0.8329744338989258,False
+large,no_answer-011,How many visitors entered Bardia National Park last Thursday?,no_answer,[],0,"[129, 176, 74]",0.8172221183776855,False
+large,no_answer-014,How many looms produce Dhaka topi fabric in Palpa?,no_answer,[],0,"[80, 78, 158]",0.8126412630081177,False
+large,no_answer-017,What did a kilogram of gundruk cost in Lalitpur yesterday?,no_answer,[],0,"[105, 172, 102]",0.7806013226509094,False
+large,no_answer-020,How many madal makers worked in Bhaktapur last year?,no_answer,[],0,"[191, 158, 94]",0.7856252193450928,False
+large,no_answer-024,What is the serial number of the first Nepali rupee note?,no_answer,[],0,"[172, 171, 173]",0.830531120300293,False
+large,no_answer-026,What is the seating capacity of the Supreme Court's largest courtroom?,no_answer,[],0,"[57, 54, 178]",0.7810993194580078,False
+large,no_answer-028,What font is used on the sign outside the central bank in Kathmandu?,no_answer,[],0,"[173, 119, 156]",0.8176165819168091,False
+large,no_answer-030,How many runners completed this year's Everest marathon?,no_answer,[],0,"[143, 141, 142]",0.7983582019805908,False
+large,no_answer-055,What is the longest river in Argentina?,no_answer,[],0,"[15, 14, 138]",0.7841712236404419,False

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-29",
+  "first_pass": {
+    "writers": 4,
+    "records": 200,
+    "batches": [
+      [
+        1,
+        50
+      ],
+      [
+        51,
+        100
+      ],
+      [
+        101,
+        150
+      ],
+      [
+        151,
+        200
+      ]
+    ],
+    "method": "Four writers read dated web sources for their assigned records."
+  },
+  "independent_review": {
+    "records": 125,
+    "method": "A separate reviewer checked every correction and removal and the seeded sample of confirmed records. See facts_audit.json for IDs and evidence."
+  }
+}

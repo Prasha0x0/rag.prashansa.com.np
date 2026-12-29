@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f7f2e6, #131c30);
+  --ink: light-dark(#1b2233, #fcf0d8);
+  --muted: light-dark(#515666, #b9bfd0);
+  --line: light-dark(#989184, #777e8c);
+  --film-ground: #131c30;
+  --film-text: #fcf0d8;
+  --accent: light-dark(#854021, #ffcc87);
+  --font: Manrope, system-ui, sans-serif;
+  --display: Newsreader, Georgia, serif;
+  --class-1: #ffcd84;
+  --class-2: #cd5852;
+}

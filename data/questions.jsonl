@@ -1,0 +1,260 @@
+{"id": "reworded-001", "group": "reworded", "split": "test", "question": "In which part of Asia would I find Nepal?", "fact_ids": [1]}
+{"id": "reworded-002", "group": "reworded", "split": "test", "question": "Which city serves as the seat of Nepal's government?", "fact_ids": [2]}
+{"id": "reworded-003", "group": "reworded", "split": "test", "question": "How much land does Nepal cover in square kilometres?", "fact_ids": [3]}
+{"id": "reworded-004", "group": "reworded", "split": "test", "question": "Who are Nepal's neighbours across its international boundaries?", "fact_ids": [1, 4]}
+{"id": "reworded-005", "group": "reworded", "split": "dev", "question": "Can I reach the ocean without crossing another country from Nepal?", "fact_ids": [1, 5]}
+{"id": "reworded-006", "group": "reworded", "split": "dev", "question": "Which summit marks the top of Nepal?", "fact_ids": [6]}
+{"id": "reworded-007", "group": "reworded", "split": "dev", "question": "What do Nepali speakers call Everest?", "fact_ids": [7]}
+{"id": "reworded-008", "group": "reworded", "split": "dev", "question": "Where does Nepal reach its minimum elevation?", "fact_ids": [8]}
+{"id": "reworded-009", "group": "reworded", "split": "dev", "question": "How does the land change from the southern plains to the northern heights?", "fact_ids": [9]}
+{"id": "reworded-010", "group": "reworded", "split": "dev", "question": "How many first-level provinces make up the federation?", "fact_ids": [10, 42]}
+{"id": "reworded-011", "group": "reworded", "split": "test", "question": "If I counted every district in Nepal, how many would I get?", "fact_ids": [11]}
+{"id": "reworded-012", "group": "reworded", "split": "dev", "question": "Which Nepali city had the most residents within its municipal limits in the 2021 census?", "fact_ids": [2, 12]}
+{"id": "reworded-013", "group": "reworded", "split": "dev", "question": "Which city ranked just after Kathmandu by municipal population in the 2021 census?", "fact_ids": [12, 13]}
+{"id": "reworded-014", "group": "reworded", "split": "dev", "question": "Can you name Nepal’s major rivers that flow out of the Himalayas?", "fact_ids": [14]}
+{"id": "reworded-015", "group": "reworded", "split": "test", "question": "Which river does the Nepal Tourism Board call the country's longest?", "fact_ids": [15]}
+{"id": "reworded-016", "group": "reworded", "split": "dev", "question": "Can you name some lakes around Pokhara?", "fact_ids": [16]}
+{"id": "reworded-017", "group": "reworded", "split": "test", "question": "Which well-known lake in Manang is listed among Nepal’s major lakes?", "fact_ids": [16]}
+{"id": "reworded-018", "group": "reworded", "split": "dev", "question": "How does altitude affect the weather in different parts of Nepal?", "fact_ids": [18]}
+{"id": "reworded-019", "group": "reworded", "split": "dev", "question": "Around when does the summer monsoon arrive and withdraw in eastern Nepal?", "fact_ids": [19]}
+{"id": "reworded-020", "group": "reworded", "split": "dev", "question": "How far ahead of UTC should I set a clock in Kathmandu?", "fact_ids": [20]}
+{"id": "reworded-021", "group": "reworded", "split": "dev", "question": "How far above sea level is the capital?", "fact_ids": [21]}
+{"id": "reworded-022", "group": "reworded", "split": "test", "question": "Which mountain ranges flank the Kali Gandaki gorge?", "fact_ids": [22]}
+{"id": "reworded-023", "group": "reworded", "split": "test", "question": "What do people call the low plains in Nepal's south?", "fact_ids": [9, 23]}
+{"id": "reworded-024", "group": "reworded", "split": "dev", "question": "How many eight-thousanders have summits in or on the edge of Nepal?", "fact_ids": [24]}
+{"id": "reworded-025", "group": "reworded", "split": "dev", "question": "Which summit in Nepal comes just below Everest in height?", "fact_ids": [25]}
+{"id": "reworded-026", "group": "reworded", "split": "test", "question": "Which ruler from Gorkha began to bring the kingdoms together?", "fact_ids": [26]}
+{"id": "reworded-027", "group": "reworded", "split": "dev", "question": "In what year did the Gorkha ruler take Kathmandu?", "fact_ids": [27, 28]}
+{"id": "reworded-028", "group": "reworded", "split": "dev", "question": "How long did the Shah monarchy last?", "fact_ids": [28, 40]}
+{"id": "reworded-029", "group": "reworded", "split": "dev", "question": "Who fought against the Gorkha kingdom in the war of 1814 to 1816?", "fact_ids": [29]}
+{"id": "reworded-030", "group": "reworded", "split": "dev", "question": "Which agreement settled the war between Nepal and British India?", "fact_ids": [30]}
+{"id": "reworded-031", "group": "reworded", "split": "dev", "question": "Which family passed the premiership down through generations?", "fact_ids": [31, 32]}
+{"id": "reworded-032", "group": "reworded", "split": "test", "question": "Which man came to power after the Kot massacre?", "fact_ids": [32]}
+{"id": "reworded-033", "group": "reworded", "split": "test", "question": "How did the Rana family's hold on government come to an end?", "fact_ids": [33]}
+{"id": "reworded-034", "group": "reworded", "split": "test", "question": "Who became prime minister after Nepal's first general election?", "fact_ids": [34, 189]}
+{"id": "reworded-035", "group": "reworded", "split": "test", "question": "Could political parties compete under the Panchayat system?", "fact_ids": [35]}
+{"id": "reworded-036", "group": "reworded", "split": "test", "question": "What political change did the protesters of 1990 bring about?", "fact_ids": [36]}
+{"id": "reworded-037", "group": "reworded", "split": "test", "question": "What happened at Narayanhiti Palace in June 2001?", "fact_ids": [37]}
+{"id": "reworded-038", "group": "reworded", "split": "dev", "question": "Who fought the Nepali state during the decade of civil conflict?", "fact_ids": [38]}
+{"id": "reworded-039", "group": "reworded", "split": "test", "question": "Which peace agreement brought the Maoist conflict to a close?", "fact_ids": [39]}
+{"id": "reworded-040", "group": "reworded", "split": "dev", "question": "In which year did the rule of kings end?", "fact_ids": [28, 40, 67]}
+{"id": "reworded-041", "group": "reworded", "split": "test", "question": "When did voters first elect an assembly to draw up a constitution?", "fact_ids": [41]}
+{"id": "reworded-042", "group": "reworded", "split": "dev", "question": "On which date did today's constitution come into force?", "fact_ids": [42]}
+{"id": "reworded-043", "group": "reworded", "split": "test", "question": "Where was the epicentre of the major April 2015 quake?", "fact_ids": [43]}
+{"id": "reworded-044", "group": "reworded", "split": "test", "question": "Did Nepal ever come under formal colonial rule?", "fact_ids": [44]}
+{"id": "reworded-045", "group": "reworded", "split": "test", "question": "When did Nepal become a UN member?", "fact_ids": [45]}
+{"id": "reworded-046", "group": "reworded", "split": "test", "question": "What traces did the Lichhavi rulers leave in the valley?", "fact_ids": [46]}
+{"id": "reworded-047", "group": "reworded", "split": "dev", "question": "Which dynasty left major works in the royal squares of the Kathmandu Valley?", "fact_ids": [47]}
+{"id": "reworded-048", "group": "reworded", "split": "dev", "question": "In traditional accounts who governed the valley before the Lichhavis?", "fact_ids": [48]}
+{"id": "reworded-049", "group": "reworded", "split": "test", "question": "Which place is associated with the birth of Siddhartha Gautama?", "fact_ids": [49, 68, 73]}
+{"id": "reworded-050", "group": "reworded", "split": "dev", "question": "Which princess is linked by tradition to Buddhism's spread from Nepal to Tibet?", "fact_ids": [50]}
+{"id": "reworded-051", "group": "reworded", "split": "dev", "question": "How is Nepal governed today?", "fact_ids": [51]}
+{"id": "reworded-052", "group": "reworded", "split": "test", "question": "Which office holds the ceremonial leadership of the state?", "fact_ids": [52]}
+{"id": "reworded-053", "group": "reworded", "split": "test", "question": "Which office directs the executive branch?", "fact_ids": [53]}
+{"id": "reworded-054", "group": "reworded", "split": "dev", "question": "What are the two houses of the federal legislature called?", "fact_ids": [54]}
+{"id": "reworded-055", "group": "reworded", "split": "dev", "question": "How old must I be to vote in Nepal?", "fact_ids": [55]}
+{"id": "reworded-056", "group": "reworded", "split": "dev", "question": "How many units make up the local tier of government?", "fact_ids": [56]}
+{"id": "reworded-057", "group": "reworded", "split": "test", "question": "Where does a final judicial appeal go in Nepal?", "fact_ids": [57]}
+{"id": "reworded-058", "group": "reworded", "split": "test", "question": "Which language does the federal government use officially?", "fact_ids": [58]}
+{"id": "reworded-059", "group": "reworded", "split": "test", "question": "How would I recognise the Nepali flag from its outline?", "fact_ids": [59]}
+{"id": "reworded-060", "group": "reworded", "split": "test", "question": "What is the title of the song used as Nepal's anthem?", "fact_ids": [60]}
+{"id": "reworded-061", "group": "reworded", "split": "test", "question": "Which blossom represents the country as a national symbol?", "fact_ids": [61]}
+{"id": "reworded-062", "group": "reworded", "split": "test", "question": "Which bird serves as Nepal's national emblem among birds?", "fact_ids": [62]}
+{"id": "reworded-063", "group": "reworded", "split": "test", "question": "Which animal has national status in Nepal?", "fact_ids": [63]}
+{"id": "reworded-064", "group": "reworded", "split": "dev", "question": "Which shade is recognised as the national colour?", "fact_ids": [64]}
+{"id": "reworded-065", "group": "reworded", "split": "dev", "question": "Which game did Nepal designate as its national sport?", "fact_ids": [65, 194]}
+{"id": "reworded-066", "group": "reworded", "split": "test", "question": "Which faith has the most followers in Nepal?", "fact_ids": [66, 67]}
+{"id": "reworded-067", "group": "reworded", "split": "test", "question": "Does the constitution describe Nepal as secular?", "fact_ids": [67, 69]}
+{"id": "reworded-068", "group": "reworded", "split": "test", "question": "Which communities in Nepal have strong Buddhist traditions?", "fact_ids": [68]}
+{"id": "reworded-069", "group": "reworded", "split": "dev", "question": "How does the constitution describe religious freedom and tradition?", "fact_ids": [69]}
+{"id": "reworded-070", "group": "reworded", "split": "dev", "question": "To whom is the temple of Pashupatinath dedicated?", "fact_ids": [70]}
+{"id": "reworded-071", "group": "reworded", "split": "dev", "question": "Which stupa is both the largest in the Kathmandu Valley and a centre of Himalayan Buddhism?", "fact_ids": [71]}
+{"id": "reworded-072", "group": "reworded", "split": "dev", "question": "Which hilltop shrine in Kathmandu is nicknamed the Monkey Temple?", "fact_ids": [72]}
+{"id": "reworded-073", "group": "reworded", "split": "dev", "question": "What can a pilgrim see at Lumbini apart from monasteries?", "fact_ids": [73]}
+{"id": "reworded-074", "group": "reworded", "split": "dev", "question": "Which properties in Nepal are on the World Heritage List?", "fact_ids": [74]}
+{"id": "reworded-075", "group": "reworded", "split": "dev", "question": "Which places make up the valley's World Heritage monument zones?", "fact_ids": [75]}
+{"id": "reworded-076", "group": "reworded", "split": "test", "question": "Who receives worship as a living goddess in Kathmandu?", "fact_ids": [76, 93]}
+{"id": "reworded-077", "group": "reworded", "split": "test", "question": "What does the greeting made with palms together express?", "fact_ids": [77]}
+{"id": "reworded-078", "group": "reworded", "split": "test", "question": "What garments make up the traditional daura-suruwal outfit?", "fact_ids": [78]}
+{"id": "reworded-079", "group": "reworded", "split": "test", "question": "What kinds of clothing have women traditionally worn in Nepal?", "fact_ids": [79]}
+{"id": "reworded-080", "group": "reworded", "split": "test", "question": "What sort of item would I be buying if I asked for a Dhaka topi?", "fact_ids": [80]}
+{"id": "reworded-081", "group": "reworded", "split": "dev", "question": "With which peoples is the Mundhum tradition associated?", "fact_ids": [82]}
+{"id": "reworded-082", "group": "reworded", "split": "test", "question": "How many caste and ethnic groups did the census identify?", "fact_ids": [83]}
+{"id": "reworded-083", "group": "reworded", "split": "dev", "question": "In which Himalayan district do many Sherpa people live?", "fact_ids": [84]}
+{"id": "reworded-084", "group": "reworded", "split": "dev", "question": "Which people of the Kathmandu Valley have a tradition of pottery, carving and metalwork?", "fact_ids": [85]}
+{"id": "reworded-085", "group": "reworded", "split": "test", "question": "Which Indigenous people live in the southern Terai and have traditionally made a living from farming?", "fact_ids": [86]}
+{"id": "reworded-086", "group": "reworded", "split": "test", "question": "At which autumn festival do elders give tika to younger relatives?", "fact_ids": [87]}
+{"id": "reworded-087", "group": "reworded", "split": "test", "question": "During which celebration do Nepali families observe Bhai Tika?", "fact_ids": [88]}
+{"id": "reworded-088", "group": "reworded", "split": "test", "question": "When do people celebrate by throwing coloured powder?", "fact_ids": [89]}
+{"id": "reworded-089", "group": "reworded", "split": "dev", "question": "Which festival is associated with women fasting and dancing in red?", "fact_ids": [90]}
+{"id": "reworded-090", "group": "reworded", "split": "dev", "question": "What events in the Buddha's life does Buddha Jayanti commemorate?", "fact_ids": [91]}
+{"id": "reworded-091", "group": "reworded", "split": "dev", "question": "What is the New Year celebration of Himalayan Buddhist communities called?", "fact_ids": [92]}
+{"id": "reworded-092", "group": "reworded", "split": "test", "question": "At which Kathmandu festival does the Kumari ride in a chariot?", "fact_ids": [76, 93]}
+{"id": "reworded-093", "group": "reworded", "split": "dev", "question": "Which Bhaktapur celebration marks the turn of the year with chariots?", "fact_ids": [94]}
+{"id": "reworded-094", "group": "reworded", "split": "dev", "question": "Which festival brings Shiva's devotees together for the Great Night?", "fact_ids": [95]}
+{"id": "reworded-095", "group": "reworded", "split": "dev", "question": "What festival involves prayers to the sun at the water's edge?", "fact_ids": [96]}
+{"id": "reworded-096", "group": "reworded", "split": "test", "question": "When is the sacred thread traditionally replaced?", "fact_ids": [97]}
+{"id": "reworded-097", "group": "reworded", "split": "dev", "question": "Which festival do families observe to remember people who have died?", "fact_ids": [98]}
+{"id": "reworded-098", "group": "reworded", "split": "dev", "question": "In Patan, which rain deity is honoured with a chariot procession?", "fact_ids": [99]}
+{"id": "reworded-099", "group": "reworded", "split": "test", "question": "What occasion marks the beginning of Magh?", "fact_ids": [100]}
+{"id": "reworded-100", "group": "reworded", "split": "test", "question": "In which Nepali month does the Bikram Sambat year begin?", "fact_ids": [101]}
+{"id": "reworded-101", "group": "reworded", "split": "test", "question": "What does a typical plate of dal bhat contain?", "fact_ids": [102]}
+{"id": "reworded-102", "group": "reworded", "split": "dev", "question": "What fillings are common in momo dumplings, and how are the dumplings cooked?", "fact_ids": [103]}
+{"id": "reworded-103", "group": "reworded", "split": "dev", "question": "What is the festive ring of fried rice dough called?", "fact_ids": [104]}
+{"id": "reworded-104", "group": "reworded", "split": "test", "question": "What do people call the fermented greens used in sour soups?", "fact_ids": [105]}
+{"id": "reworded-105", "group": "reworded", "split": "dev", "question": "What flours can go into a bowl of dhido?", "fact_ids": [106]}
+{"id": "reworded-106", "group": "reworded", "split": "dev", "question": "How does chatamari differ from bara?", "fact_ids": [107]}
+{"id": "reworded-107", "group": "reworded", "split": "test", "question": "What sweet filling is traditionally tucked into a yomari?", "fact_ids": [108]}
+{"id": "reworded-108", "group": "reworded", "split": "test", "question": "What might be brewed with milk to make chiya?", "fact_ids": [109]}
+{"id": "reworded-109", "group": "reworded", "split": "dev", "question": "Which millet drink is sipped warm through a straw?", "fact_ids": [110]}
+{"id": "reworded-110", "group": "reworded", "split": "dev", "question": "What ingredients are distilled to make raksi?", "fact_ids": [111]}
+{"id": "reworded-111", "group": "reworded", "split": "test", "question": "Which Himalayan dish consists of noodles in broth?", "fact_ids": [112]}
+{"id": "reworded-112", "group": "reworded", "split": "dev", "question": "What is the Bhaktapur speciality called the king of curds?", "fact_ids": [113]}
+{"id": "reworded-113", "group": "reworded", "split": "test", "question": "How is meat preserved to make sukuti?", "fact_ids": [114]}
+{"id": "reworded-114", "group": "reworded", "split": "test", "question": "What might I find on a samay baji platter?", "fact_ids": [115]}
+{"id": "reworded-115", "group": "reworded", "split": "test", "question": "Which sweet dish combines yoghurt with nuts and spices?", "fact_ids": [116]}
+{"id": "reworded-116", "group": "reworded", "split": "dev", "question": "How many mother tongues were recorded by Nepal’s 2021 census?", "fact_ids": [117]}
+{"id": "reworded-117", "group": "reworded", "split": "test", "question": "Which mother tongue did the most people report in Nepal’s 2021 census?", "fact_ids": [118]}
+{"id": "reworded-118", "group": "reworded", "split": "dev", "question": "Which writing system would I learn to read Nepali?", "fact_ids": [58, 119]}
+{"id": "reworded-119", "group": "reworded", "split": "test", "question": "How many residents did the 2021 census count nationwide?", "fact_ids": [120]}
+{"id": "reworded-120", "group": "reworded", "split": "test", "question": "Which mother tongue ranked just behind Nepali in the 2021 census?", "fact_ids": [121]}
+{"id": "nepali-001", "group": "nepali", "split": "test", "question": "नेपालीमा कसैलाई आभार व्यक्त गर्दा के भनिन्छ?", "fact_ids": [122]}
+{"id": "nepali-002", "group": "nepali", "split": "test", "question": "विक्रम संवत् २०८३ साल इस्वी संवत्‌को कुन मितिमा सुरु भयो?", "fact_ids": [123]}
+{"id": "nepali-003", "group": "nepali", "split": "dev", "question": "नेवार समुदायसँग जोडिएको चन्द्र पात्रोलाई के भनिन्छ?", "fact_ids": [124]}
+{"id": "nepali-004", "group": "nepali", "split": "test", "question": "सन् २०२६ मा नेपाल सरकारले सरकारी कार्यालयका लागि कुन-कुन दिन साप्ताहिक बिदा तोक्यो?", "fact_ids": [125]}
+{"id": "nepali-005", "group": "nepali", "split": "dev", "question": "गोर्खाली सैनिकले नेपालबाहेक कुन-कुन देशका सेनामा सेवा गरेका छन्?", "fact_ids": [126]}
+{"id": "nepali-006", "group": "nepali", "split": "dev", "question": "नेपालमा राष्ट्रिय निकुञ्ज कति वटा छन्?", "fact_ids": [127]}
+{"id": "nepali-007", "group": "nepali", "split": "test", "question": "नेपालको पहिलो राष्ट्रिय निकुञ्ज कुन हो?", "fact_ids": [128]}
+{"id": "nepali-008", "group": "nepali", "split": "dev", "question": "बर्दिया राष्ट्रिय निकुञ्जमा पाइने केही वन्यजन्तु कुन-कुन हुन्?", "fact_ids": [129]}
+{"id": "nepali-009", "group": "nepali", "split": "test", "question": "सगरमाथा क्षेत्रको संरक्षण गर्ने राष्ट्रिय निकुञ्ज कुन हो?", "fact_ids": [130]}
+{"id": "nepali-010", "group": "nepali", "split": "dev", "question": "सन् २०२१ को गणनामा नेपालमा एकसिङ्गे गैँडा कति थिए?", "fact_ids": [131]}
+{"id": "nepali-011", "group": "nepali", "split": "dev", "question": "सन् २०२६ मा सार्वजनिक गरिएको राष्ट्रिय सर्वेक्षणमा नेपालमा कति बाघ रहेको अनुमान गरिएको थियो?", "fact_ids": [132]}
+{"id": "nepali-012", "group": "nepali", "split": "dev", "question": "नेपालका कुन भेगमा हिउँचितुवा पाइन्छ?", "fact_ids": [133]}
+{"id": "nepali-013", "group": "nepali", "split": "test", "question": "नेपालमा हाब्रे कस्तो वनमा बस्छ?", "fact_ids": [134]}
+{"id": "nepali-014", "group": "nepali", "split": "test", "question": "घडियालको लामो र साँघुरो थुतुनो के समात्न अनुकूल छ?", "fact_ids": [135]}
+{"id": "nepali-015", "group": "nepali", "split": "test", "question": "सन् २०२५ को आधिकारिक सूचीमा नेपालका कति प्रजातिका चरा छन्?", "fact_ids": [136]}
+{"id": "nepali-016", "group": "nepali", "split": "dev", "question": "नेपालमा करिब कति प्रजातिका गुराँस पाइन्छन्?", "fact_ids": [137]}
+{"id": "nepali-017", "group": "nepali", "split": "test", "question": "रारा ताल कुन जिल्लामा पर्छ?", "fact_ids": [16, 138]}
+{"id": "nepali-018", "group": "nepali", "split": "test", "question": "अर्नाका लागि प्रसिद्ध वन्यजन्तु आरक्ष कुन हो?", "fact_ids": [139]}
+{"id": "nepali-019", "group": "nepali", "split": "dev", "question": "अन्नपूर्ण संरक्षण क्षेत्रको व्यवस्थापन कसले गर्छ?", "fact_ids": [140]}
+{"id": "nepali-020", "group": "nepali", "split": "dev", "question": "सगरमाथाको पहिलो प्रमाणित आरोहण गर्ने दुई जना को थिए?", "fact_ids": [141, 142]}
+{"id": "nepali-021", "group": "nepali", "split": "test", "question": "सगरमाथाको पहिलो प्रमाणित सफल आरोहण कुन सालमा भएको थियो?", "fact_ids": [141, 142]}
+{"id": "nepali-022", "group": "nepali", "split": "dev", "question": "कामीरिता शेर्पाको नाम कुन पर्वतारोहण कीर्तिमानसँग जोडिएको छ?", "fact_ids": [143]}
+{"id": "nepali-023", "group": "nepali", "split": "test", "question": "सगरमाथा चढ्ने पहिलो नेपाली महिला को हुन्?", "fact_ids": [144]}
+{"id": "nepali-024", "group": "nepali", "split": "dev", "question": "सन् २०१९ मा निर्मल पुर्जाले हिमाल आरोहणमा के उपलब्धि हासिल गरे?", "fact_ids": [145]}
+{"id": "nepali-025", "group": "nepali", "split": "test", "question": "नेपालतर्फको सगरमाथा आधार शिविर जाने पदयात्रा प्रायः कहाँबाट सुरु हुन्छ?", "fact_ids": [146]}
+{"id": "nepali-026", "group": "nepali", "split": "test", "question": "नेपालतर्फको सगरमाथा आधार शिविर समुद्री सतहबाट कति माथि छ?", "fact_ids": [147]}
+{"id": "nepali-027", "group": "nepali", "split": "dev", "question": "अन्नपूर्ण परिक्रमा पदमार्गमा कुन भञ्ज्याङ पार गरिन्छ?", "fact_ids": [148, 149]}
+{"id": "nepali-028", "group": "nepali", "split": "test", "question": "थोराङ ला भञ्ज्याङको उचाइ कति छ?", "fact_ids": [149]}
+{"id": "nepali-029", "group": "nepali", "split": "dev", "question": "लाङटाङको पैदलमार्गमा कुन समुदायका गाउँ भेटिन्छन्?", "fact_ids": [150]}
+{"id": "nepali-030", "group": "nepali", "split": "dev", "question": "मनास्लु परिक्रमा गर्न विदेशी पदयात्रीलाई कस्तो अनुमति चाहिन्छ?", "fact_ids": [151]}
+{"id": "nepali-031", "group": "nepali", "split": "dev", "question": "पुरानो लो राज्यको राजधानी कुन सहर थियो?", "fact_ids": [152]}
+{"id": "nepali-032", "group": "nepali", "split": "dev", "question": "पुन हिलबाट सूर्योदयका बेला कुन-कुन हिमशृङ्खला देखिन्छन्?", "fact_ids": [153]}
+{"id": "nepali-033", "group": "nepali", "split": "dev", "question": "नेपालमा पदयात्राका लागि कुन-कुन ऋतु उपयुक्त मानिन्छन्?", "fact_ids": [154]}
+{"id": "nepali-034", "group": "nepali", "split": "dev", "question": "तेन्जिङ हिलारी विमानस्थल कहाँ पर्छ?", "fact_ids": [155]}
+{"id": "nepali-035", "group": "nepali", "split": "test", "question": "हनुमानढोका दरबार कुन दरबार क्षेत्रमा पर्छ?", "fact_ids": [75, 156]}
+{"id": "nepali-036", "group": "nepali", "split": "test", "question": "कृष्ण मन्दिर र पाटन सङ्ग्रहालय कुन दरबार क्षेत्रमा छन्?", "fact_ids": [157]}
+{"id": "nepali-037", "group": "nepali", "split": "dev", "question": "न्यातपोल (पाँचतले) मन्दिर कुन सहरमा छ?", "fact_ids": [158]}
+{"id": "nepali-038", "group": "nepali", "split": "dev", "question": "फेवा ताल हेर्न कुन सहर जानुपर्छ?", "fact_ids": [16, 159, 160]}
+{"id": "nepali-039", "group": "nepali", "split": "dev", "question": "फेवा तालको टापुमा रहेको मन्दिरको नाम के हो?", "fact_ids": [160]}
+{"id": "nepali-040", "group": "nepali", "split": "test", "question": "पर्यटकहरू बिहान नगरकोटमा के हेर्न जान्छन्?", "fact_ids": [161]}
+{"id": "nepali-041", "group": "nepali", "split": "test", "question": "तनहुँको पहाडमा रहेको पुरानो नेवार व्यापारिक बस्ती कुन हो?", "fact_ids": [162]}
+{"id": "nepali-042", "group": "nepali", "split": "test", "question": "जानकी मन्दिर कुन सहरमा छ?", "fact_ids": [163]}
+{"id": "nepali-043", "group": "nepali", "split": "test", "question": "मुक्तिनाथमा कति वटा पानीका धारा छन्?", "fact_ids": [164]}
+{"id": "nepali-044", "group": "nepali", "split": "test", "question": "सगरमाथातर्फ जाने पदयात्रीहरू उचाइमा बानी पर्न प्रायः कुन बजारमा रोकिन्छन्?", "fact_ids": [165]}
+{"id": "nepali-045", "group": "nepali", "split": "dev", "question": "चाँगुनारायण मन्दिर कुन देवतालाई समर्पित छ?", "fact_ids": [166]}
+{"id": "nepali-046", "group": "nepali", "split": "dev", "question": "धरहरा कस्तो संरचना हो?", "fact_ids": [167]}
+{"id": "nepali-047", "group": "nepali", "split": "test", "question": "काठमाडौंको कुन टोल पदयात्राका सामान पाइने पसल र होटलका लागि चिनिन्छ?", "fact_ids": [168]}
+{"id": "nepali-048", "group": "nepali", "split": "test", "question": "गोसाइँकुण्ड कुन देवताले बनाएको भन्ने धार्मिक मान्यता छ?", "fact_ids": [169]}
+{"id": "nepali-049", "group": "nepali", "split": "test", "question": "काठमाडौंको एउटा ऐतिहासिक नाम के हो?", "fact_ids": [170]}
+{"id": "nepali-050", "group": "nepali", "split": "dev", "question": "नेपालमा चल्ने मुद्राको नाम के हो?", "fact_ids": [171]}
+{"id": "nepali-051", "group": "nepali", "split": "dev", "question": "एक भारतीय रुपैयाँ बराबर कति नेपाली रुपैयाँ हुन्छ?", "fact_ids": [172]}
+{"id": "nepali-052", "group": "nepali", "split": "test", "question": "नेपालको केन्द्रीय बैंकको नाम के हो?", "fact_ids": [173]}
+{"id": "nepali-053", "group": "nepali", "split": "dev", "question": "आर्थिक वर्ष २०२५/२६ को प्रारम्भिक तथ्याङ्कअनुसार नेपालको कुल गार्हस्थ्य उत्पादनमा सबैभन्दा ठूलो हिस्सा कुन क्षेत्रको थियो?", "fact_ids": [174]}
+{"id": "nepali-054", "group": "nepali", "split": "test", "question": "विश्व बैंकका अनुसार सन् २०२५ मा विदेशबाट नेपालमा पठाइएको रकम कुल गार्हस्थ्य उत्पादनको करिब कति प्रतिशत थियो?", "fact_ids": [175]}
+{"id": "nepali-055", "group": "nepali", "split": "test", "question": "सन् २०२५ मा नेपालले अन्तर्राष्ट्रिय पर्यटकको कति आगमन दर्ता गर्‍यो?", "fact_ids": [176]}
+{"id": "nepali-056", "group": "nepali", "split": "dev", "question": "सन् २०१९ को अध्ययनले नेपालको कुल जलविद्युत् सम्भावना कति मेगावाट अनुमान गरेको थियो?", "fact_ids": [177]}
+{"id": "nepali-057", "group": "nepali", "split": "dev", "question": "माथिल्लो तामाकोशी आयोजनाको जडित क्षमता कति हो?", "fact_ids": [178]}
+{"id": "nepali-058", "group": "nepali", "split": "test", "question": "नेपालले उत्पादन गरेको बिजुली कुन-कुन देशमा निर्यात गर्छ?", "fact_ids": [179]}
+{"id": "nepali-059", "group": "nepali", "split": "test", "question": "काठमाडौंको अन्तर्राष्ट्रिय विमानस्थलको नाम के हो?", "fact_ids": [180]}
+{"id": "nepali-060", "group": "nepali", "split": "dev", "question": "पोखरा अन्तर्राष्ट्रिय विमानस्थलको उद्घाटन कहिले भयो?", "fact_ids": [181]}
+{"id": "romanised-001", "group": "romanised", "split": "test", "question": "Lumbini najikko antarrastriya bimansthal kun ho?", "fact_ids": [182]}
+{"id": "romanised-002", "group": "romanised", "split": "dev", "question": "Nepal ma share kinbech garne bajar ko naam ke ho?", "fact_ids": [183]}
+{"id": "romanised-003", "group": "romanised", "split": "dev", "question": "Nepal ma sabai bhanda pahile khuleko biswabidyalaya kun ho?", "fact_ids": [185]}
+{"id": "romanised-004", "group": "romanised", "split": "test", "question": "2021 ko janaganana anusar Nepal ma 5 barsa ra mathika manchheko saksharata dar kati thiyo?", "fact_ids": [186]}
+{"id": "romanised-005", "group": "romanised", "split": "test", "question": "Ramayan lai Nepali bhasama anuwad garne kabi ko hun?", "fact_ids": [187]}
+{"id": "romanised-006", "group": "romanised", "split": "test", "question": "Muna Madan kasle lekheka hun?", "fact_ids": [188]}
+{"id": "romanised-007", "group": "romanised", "split": "test", "question": "Nepal ko pahilo nirwachit pradhanmantri ko hun?", "fact_ids": [34, 189]}
+{"id": "romanised-008", "group": "romanised", "split": "dev", "question": "Parijatko kun upanyasle Madan Puraskar payo?", "fact_ids": [190]}
+{"id": "romanised-009", "group": "romanised", "split": "test", "question": "Madal bhaneko kasto baja ho?", "fact_ids": [191]}
+{"id": "romanised-010", "group": "romanised", "split": "dev", "question": "Thangka bhaneko kasto chitrakala ho?", "fact_ids": [192]}
+{"id": "romanised-011", "group": "romanised", "split": "dev", "question": "Mithila ra paubha chitrakala ma ke farak chha?", "fact_ids": [193]}
+{"id": "romanised-012", "group": "romanised", "split": "dev", "question": "Nepal ma kun-kun khel lokpriya chhan?", "fact_ids": [194]}
+{"id": "romanised-013", "group": "romanised", "split": "test", "question": "Nepal le purushko T20 cricket World Cup ma pahilo patak kun barsa bhag liyo?", "fact_ids": [195]}
+{"id": "romanised-014", "group": "romanised", "split": "dev", "question": "Kathmandu ko kun rangashalama Nepal ka senior rastriya football toliharule paramparagat rupma gharelu khel kheleka chhan?", "fact_ids": [196]}
+{"id": "romanised-015", "group": "romanised", "split": "dev", "question": "Nepal ma gadi bato ko kun patti chalauchhan?", "fact_ids": [197]}
+{"id": "romanised-016", "group": "romanised", "split": "test", "question": "Visa on arrival pauna yogya bideshi paryatakle Tribhuvan bimansthalmai paryatak visa pauna sakchhan?", "fact_ids": [198]}
+{"id": "romanised-017", "group": "romanised", "split": "test", "question": "Nepal ma ambulance bolauna kun number ma phone garne?", "fact_ids": [199]}
+{"id": "romanised-018", "group": "romanised", "split": "dev", "question": "Nepalko internet domainko desh code ke ho?", "fact_ids": [200]}
+{"id": "romanised-019", "group": "romanised", "split": "dev", "question": "Aarthik barsa 2025/26 ko pahilo das mahinama samaanko aayat ra niryat jodda Nepalko sabai bhanda thulo byaparik saajhedar kun desh thiyo?", "fact_ids": [184]}
+{"id": "romanised-020", "group": "romanised", "split": "test", "question": "Nepal ko rastriya phool lai ke bhaninchha?", "fact_ids": [61]}
+{"id": "no_answer-001", "group": "no_answer", "split": "test", "question": "What is today's water temperature at Phewa Lake?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-002", "group": "no_answer", "split": "dev", "question": "Which bus leaves last for Nagarkot on a Sunday?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-003", "group": "no_answer", "split": "dev", "question": "What is the entry fee to Patan Museum for a student today?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-004", "group": "no_answer", "split": "test", "question": "How much snow fell at Everest Base Camp yesterday?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-005", "group": "no_answer", "split": "test", "question": "How many steps are there on the main stairway up to Swayambhunath?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-006", "group": "no_answer", "split": "test", "question": "Which lake in Nepal sits at the greatest elevation?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-007", "group": "no_answer", "split": "test", "question": "How many seats are available on tomorrow's first flight to Lukla?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-008", "group": "no_answer", "split": "test", "question": "How long is the runway at Pokhara International Airport?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-009", "group": "no_answer", "split": "dev", "question": "How many litres of water flow through the Upper Tamakoshi turbines each second?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-010", "group": "no_answer", "split": "dev", "question": "How deep is the soil at the summit of Poon Hill?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-011", "group": "no_answer", "split": "test", "question": "How many visitors entered Bardia National Park last Thursday?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-012", "group": "no_answer", "split": "dev", "question": "What is the annual maintenance budget for Dharahara?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-013", "group": "no_answer", "split": "dev", "question": "What is the diameter of the largest bell at Janaki Mandir?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-014", "group": "no_answer", "split": "test", "question": "How many looms produce Dhaka topi fabric in Palpa?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-015", "group": "no_answer", "split": "dev", "question": "What temperature should the milk reach before I start a batch of juju dhau?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-016", "group": "no_answer", "split": "dev", "question": "How many grams of sesame go into a dozen yomari?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-017", "group": "no_answer", "split": "test", "question": "What did a kilogram of gundruk cost in Lalitpur yesterday?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-018", "group": "no_answer", "split": "test", "question": "How many copies of Muna Madan sold in its first year?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-019", "group": "no_answer", "split": "dev", "question": "Which archive holds the earliest surviving manuscript of Shirishko Phool?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-020", "group": "no_answer", "split": "test", "question": "How many madal makers worked in Bhaktapur last year?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-021", "group": "no_answer", "split": "dev", "question": "What is the average length of a gharial egg?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-022", "group": "no_answer", "split": "dev", "question": "How long does a red panda cub stay with its mother?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-023", "group": "no_answer", "split": "dev", "question": "What was the daily closing price of NEPSE on the last trading day?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-024", "group": "no_answer", "split": "test", "question": "What is the serial number of the first Nepali rupee note?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-025", "group": "no_answer", "split": "dev", "question": "Which polling booth serves my street in Pokhara?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-026", "group": "no_answer", "split": "test", "question": "What is the seating capacity of the Supreme Court's largest courtroom?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-027", "group": "no_answer", "split": "dev", "question": "How many telephone lines does the Tourist Police call centre have?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-028", "group": "no_answer", "split": "test", "question": "What font is used on the sign outside the central bank in Kathmandu?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-029", "group": "no_answer", "split": "dev", "question": "Which district had the highest school attendance rate last month?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-030", "group": "no_answer", "split": "test", "question": "How many runners completed this year's Everest marathon?", "fact_ids": [], "kind": "near"}
+{"id": "no_answer-031", "group": "no_answer", "split": "dev", "question": "What causes the rings around Saturn?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-032", "group": "no_answer", "split": "dev", "question": "Who wrote the novel Middlemarch?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-033", "group": "no_answer", "split": "test", "question": "How do I calibrate a kitchen thermometer?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-034", "group": "no_answer", "split": "dev", "question": "How many elements are in the periodic table?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-035", "group": "no_answer", "split": "dev", "question": "How is a violin bow rehaired?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-036", "group": "no_answer", "split": "dev", "question": "Where is the oldest surviving Roman lighthouse?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-037", "group": "no_answer", "split": "dev", "question": "Which ocean trench is the deepest?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-038", "group": "no_answer", "split": "dev", "question": "What is the gestation period of an African elephant?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-039", "group": "no_answer", "split": "test", "question": "How do I turn a spreadsheet column into a row?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-040", "group": "no_answer", "split": "dev", "question": "What gives a soap bubble its colours?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-041", "group": "no_answer", "split": "test", "question": "When did the first passenger railway open in Japan?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-042", "group": "no_answer", "split": "dev", "question": "Which enzymes help break down starch?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-043", "group": "no_answer", "split": "dev", "question": "How do eclipsing binary stars change brightness?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-044", "group": "no_answer", "split": "test", "question": "How long can a green sea turtle hold its breath?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-045", "group": "no_answer", "split": "dev", "question": "Why do onions make people tear up?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-046", "group": "no_answer", "split": "dev", "question": "Which painter created The Night Watch?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-047", "group": "no_answer", "split": "test", "question": "How is the winner of a fencing bout decided?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-048", "group": "no_answer", "split": "dev", "question": "How many keys does a standard concert piano have?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-049", "group": "no_answer", "split": "test", "question": "What is the orbital period of Venus?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-050", "group": "no_answer", "split": "dev", "question": "How do I divide a fraction by another fraction?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-051", "group": "no_answer", "split": "test", "question": "Who designed the Sydney Opera House?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-052", "group": "no_answer", "split": "test", "question": "What makes sourdough rise?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-053", "group": "no_answer", "split": "test", "question": "Which lake supplies water to the Panama Canal?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-054", "group": "no_answer", "split": "dev", "question": "How does a refrigerator cool food?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-055", "group": "no_answer", "split": "test", "question": "What is the longest river in Argentina?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-056", "group": "no_answer", "split": "test", "question": "How much salt is in a litre of Atlantic seawater on average?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-057", "group": "no_answer", "split": "test", "question": "Which alphabet is used for modern Greek?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-058", "group": "no_answer", "split": "test", "question": "What are the opening hours of the Louvre today?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-059", "group": "no_answer", "split": "test", "question": "How does a bee communicate the direction of a food source?", "fact_ids": [], "kind": "other"}
+{"id": "no_answer-060", "group": "no_answer", "split": "test", "question": "Which team won the first women's football World Cup?", "fact_ids": [], "kind": "other"}

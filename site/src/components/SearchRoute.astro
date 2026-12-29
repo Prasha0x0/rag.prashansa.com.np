@@ -1,0 +1,16 @@
+---
+import film from '../data/film.json';
+import report from '../data/retrieval.json';
+const q=film.questions[0];
+const hits=q.hits.map(h=>({...h,fact:film.facts.find(f=>f.id===h.id)!}));
+---
+<figure class="search-route">
+ <figcaption>How the optional chat graph follows this question</figcaption>
+ <p>In the browser lab, the ranked passages are available first. The lab uses the highest ranked score to display the cutoff decision.</p>
+ <ol>
+  <li><b>Question</b><span lang="ne">{q.question}</span></li>
+  <li><b>Router</b><span>The graph computes the maximum similarity before the search node. Here it is {hits[0].score.toFixed(3)}, above the cutoff of {report.methods.small.threshold.toFixed(3)}.</span></li>
+  <li><b>Search</b><ul>{hits.map(h=><li>{h.fact.place?.name??h.fact.topic} <data value={h.score}>{h.score.toFixed(3)}</data></li>)}</ul></li>
+  <li><b>Answer</b><span>The graph prompts the generator to cite fact IDs from the passages and returns its text without checking those citations.</span></li>
+ </ol>
+</figure>

@@ -1,0 +1,1 @@
+{"shared_fact_ids":[1,2,9,16,32,58,67,69,73,75,141,142,149],"seed":7,"n":260,"sha256":"49b95eab8209f3246a18c87d1aaabf874a8afbbe70bbef4e4adf0493e6fc89df","groups":{"reworded":{"dev":60,"test":60},"nepali":{"dev":30,"test":30},"romanised":{"dev":10,"test":10},"no_answer":{"dev":30,"test":30}}}

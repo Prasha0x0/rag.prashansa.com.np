@@ -1,0 +1,12 @@
+---
+import report from '../data/retrieval.json';
+interface Props { expanded?: boolean }
+const { expanded = false } = Astro.props;
+const groups=[['reworded','English paraphrases'],['nepali','Nepali'],['romanised','Romanised Nepali']] as const;
+const models=[['bm25','Word search'],['small','Small E5'],['large','Large E5']] as const;
+const pct=(v:number)=>Math.round(100*v)+'%';
+---
+<figure class="bench"><figcaption>First-ranked passage matches a labelled answer · held-out questions</figcaption>
+{groups.map(([g,label])=><div class="benchrow"><h3>{label} <small>n = {report.methods.small.groups[g].n}</small></h3>
+{models.map(([m,name],i)=>{const v=report.methods[m].groups[g].hit_at_1;return <div class="measure"><span>{name}</span><svg viewBox="0 0 200 12" preserveAspectRatio="none" role="img" aria-label={name+': '+pct(v.value)}><title>{name} · {label}</title><desc>Hit rate {pct(v.value)}, interval {v.ci95.map(pct).join(' to ')}.</desc><path class="track" d="M0 6H200"/><rect class={'bar b'+i} x="0" y="3" width={200*v.value} height="6"/><path class="ci" d={'M'+(v.ci95[0]*200)+' 6H'+(v.ci95[1]*200)+'m0 -4v8M'+(v.ci95[0]*200)+' 2v8'}/></svg><b>{pct(v.value)}</b></div>})}</div>)}</figure>
+<details class="values" open={expanded}><summary>Read the values and confidence intervals</summary><div class="table-wrap"><table><caption>Estimate and 95% bootstrap interval. MRR is mean reciprocal rank.</caption><thead><tr><th>Question group</th><th>Method</th><th>Hit at one</th><th>Hit at three</th><th>MRR</th></tr></thead><tbody>{groups.flatMap(([g,label])=>models.map(([m,name])=><tr><th>{label}</th><td>{name}</td>{(['hit_at_1','hit_at_3','mrr'] as const).map(k=>{const v=report.methods[m].groups[g][k];return <td>{v.value.toFixed(2)} ({v.ci95.map(x=>x.toFixed(2)).join(' to ')})</td>})}</tr>))}</tbody></table></div></details>

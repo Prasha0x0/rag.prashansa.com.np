@@ -1,0 +1,1511 @@
+{
+  "date": "2026-12-29",
+  "audit_outcome": "passed",
+  "counts": {
+    "confirmed": 115,
+    "corrected": 84,
+    "dropped": 1
+  },
+  "source_kinds": {
+    "news_or_magazine": 45,
+    "open_collaboration": 20,
+    "other_publisher": 60,
+    "public_institution_or_governing_body": 118,
+    "scholarly_or_reference": 98
+  },
+  "source_kinds_basis": "Counts citation entries in the final corpus by publisher type. Repeated citations are counted separately. Coordinate references are excluded.",
+  "method": "I read dated web sources one by one for every corrected and dropped record and for 40 confirmed records. The confirmed sample used Python random.Random(7).sample on ascending confirmed IDs before edits. I compared all questions and original answers with the 200 input pairs.",
+  "limitations": [
+    "No historian or official reviewed the audit.",
+    "The 75 confirmed records outside the sample did not receive an independent source check.",
+    "The review uses published records and online references available on the audit date. Some statistics describe earlier reporting periods."
+  ],
+  "confirmed_sample_seed": 7,
+  "checked_ids": {
+    "confirmed": [
+      64,
+      31,
+      79,
+      142,
+      11,
+      18,
+      179,
+      115,
+      23,
+      74,
+      130,
+      13,
+      106,
+      41,
+      9,
+      22,
+      88,
+      84,
+      16,
+      45,
+      168,
+      118,
+      87,
+      173,
+      120,
+      26,
+      42,
+      138,
+      149,
+      178,
+      156,
+      121,
+      144,
+      197,
+      189,
+      151,
+      10,
+      119,
+      28,
+      58
+    ],
+    "corrected": [
+      3,
+      5,
+      7,
+      8,
+      12,
+      14,
+      15,
+      19,
+      21,
+      30,
+      37,
+      38,
+      43,
+      46,
+      47,
+      48,
+      49,
+      50,
+      52,
+      61,
+      63,
+      65,
+      67,
+      70,
+      71,
+      73,
+      76,
+      81,
+      83,
+      85,
+      86,
+      91,
+      94,
+      95,
+      97,
+      98,
+      99,
+      102,
+      103,
+      105,
+      108,
+      109,
+      110,
+      111,
+      114,
+      116,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      132,
+      133,
+      141,
+      145,
+      146,
+      148,
+      150,
+      154,
+      155,
+      160,
+      164,
+      165,
+      167,
+      172,
+      174,
+      175,
+      176,
+      177,
+      180,
+      182,
+      185,
+      187,
+      188,
+      190,
+      192,
+      193,
+      194,
+      195,
+      196,
+      198
+    ],
+    "dropped": [
+      17
+    ]
+  },
+  "confirmed_sample_substantive_errors": 0,
+  "confirmed_sample_redo_if_more_than": 2,
+  "batches_needing_redo": [],
+  "batches": [
+    {
+      "first_id": 1,
+      "last_id": 50,
+      "checked_ids": [
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        30,
+        31,
+        37,
+        38,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "sampled_confirmed_ids": [
+        31,
+        11,
+        18,
+        23,
+        13,
+        41,
+        9,
+        22,
+        16,
+        45,
+        26,
+        42,
+        10,
+        28
+      ],
+      "substantive_sample_errors": [],
+      "defects": [
+        {
+          "id": 8,
+          "kind": "claim_scope",
+          "finding_and_resolution": "The earlier wording treated a comparison among candidate sites as a settled national minimum."
+        },
+        {
+          "id": 19,
+          "kind": "citation",
+          "finding_and_resolution": "The tourism climate page gives seasonal rainfall context but does not document the share of annual rainfall. Added a source that does."
+        },
+        {
+          "id": 37,
+          "kind": "coordinates",
+          "finding_and_resolution": "Aligned the latitude with the coordinate displayed by the Wikidata entry for Narayanhiti Palace."
+        },
+        {
+          "id": 43,
+          "kind": "substantive",
+          "finding_and_resolution": "The cited toll does not explicitly combine the April earthquake with the major May aftershock. It includes fatalities outside Nepal."
+        }
+      ]
+    },
+    {
+      "first_id": 51,
+      "last_id": 100,
+      "checked_ids": [
+        52,
+        58,
+        61,
+        63,
+        64,
+        65,
+        67,
+        70,
+        71,
+        73,
+        74,
+        76,
+        79,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        91,
+        94,
+        95,
+        97,
+        98,
+        99
+      ],
+      "sampled_confirmed_ids": [
+        64,
+        79,
+        74,
+        88,
+        84,
+        87,
+        58
+      ],
+      "substantive_sample_errors": [],
+      "defects": []
+    },
+    {
+      "first_id": 101,
+      "last_id": 150,
+      "checked_ids": [
+        102,
+        103,
+        105,
+        106,
+        108,
+        109,
+        110,
+        111,
+        114,
+        115,
+        116,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        132,
+        133,
+        138,
+        141,
+        142,
+        144,
+        145,
+        146,
+        148,
+        149,
+        150
+      ],
+      "sampled_confirmed_ids": [
+        142,
+        115,
+        130,
+        106,
+        118,
+        120,
+        138,
+        149,
+        121,
+        144,
+        119
+      ],
+      "substantive_sample_errors": [],
+      "defects": [
+        {
+          "id": 102,
+          "kind": "claim_scope",
+          "finding_and_resolution": "The earlier wording did not make clear that sources apply the national-dish label to different foods."
+        },
+        {
+          "id": 146,
+          "kind": "claim_scope",
+          "finding_and_resolution": "The cited route does not give a fixed total for a return journey. Removed the duration claim."
+        }
+      ]
+    },
+    {
+      "first_id": 151,
+      "last_id": 200,
+      "checked_ids": [
+        151,
+        154,
+        155,
+        156,
+        160,
+        164,
+        165,
+        167,
+        168,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        182,
+        185,
+        187,
+        188,
+        189,
+        190,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "sampled_confirmed_ids": [
+        179,
+        168,
+        173,
+        178,
+        156,
+        197,
+        189,
+        151
+      ],
+      "substantive_sample_errors": [],
+      "defects": [
+        {
+          "id": 151,
+          "kind": "citation",
+          "finding_and_resolution": "Replaced a trekking operator’s account with reporting that directly cites the immigration department’s 2026 notice."
+        },
+        {
+          "id": 165,
+          "kind": "claim_scope",
+          "finding_and_resolution": "The two sources give 3,440 and 3,500 metres. Attributed the rounded elevation to the Tourism Board."
+        },
+        {
+          "id": 177,
+          "kind": "citation",
+          "finding_and_resolution": "The journal URL returned HTTP 403 and the web reader did not yield readable text. The retained article supports both estimates."
+        },
+        {
+          "id": 185,
+          "kind": "substantive",
+          "finding_and_resolution": "The oldest institution of higher education claim is broader than the question and overlooks colleges that predate the university."
+        },
+        {
+          "id": 195,
+          "kind": "citation",
+          "finding_and_resolution": "The match video extraction mainly showed navigation. Replaced it with BBC match reporting and retained the readable ICC preview for the earlier years."
+        }
+      ]
+    }
+  ],
+  "record_evidence": [
+    {
+      "id": 3,
+      "status_at_sampling": "corrected",
+      "evidence": "The 2020 map report and Britannica give different area totals.",
+      "supporting_urls": [
+        "https://kathmandupost.com/national/2020/05/20/government-unveils-new-political-map-including-kalapani-lipulekh-and-limpiyadhura-inside-nepal-borders",
+        "https://www.britannica.com/place/Nepal"
+      ]
+    },
+    {
+      "id": 5,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board describes Nepal as landlocked. The transit brief lists the Indian ports.",
+      "supporting_urls": [
+        "https://ntb.gov.np/plan-your-trip/about-nepal/geography",
+        "https://www.indembkathmandu.gov.in/commerce-wing-brief"
+      ]
+    },
+    {
+      "id": 7,
+      "status_at_sampling": "corrected",
+      "evidence": "Britannica gives Sagarmatha and Chomolungma and translates Sagarmatha as Peak of Heaven.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Mount-Everest"
+      ]
+    },
+    {
+      "id": 8,
+      "status_at_sampling": "corrected",
+      "evidence": "The flora reference lists three candidate sites. The geographic account discusses lower terrain in Dhanusha.",
+      "supporting_urls": [
+        "http://www.floraofnepal.org/countryinformation/factfile/land",
+        "https://english.ratopati.com/story/79222/from-kachan-kawal-to-musaharniya-a-geographical-illusion-exposed"
+      ]
+    },
+    {
+      "id": 9,
+      "status_at_sampling": "confirmed",
+      "evidence": "The tourism geography and census table identify the plains, hill and mountain belts.",
+      "supporting_urls": [
+        "https://ntb.gov.np/plan-your-trip/about-nepal/geography",
+        "https://en.wikipedia.org/wiki/2021_Nepal_census"
+      ]
+    },
+    {
+      "id": 10,
+      "status_at_sampling": "confirmed",
+      "evidence": "The administrative table lists seven entries marked Province, with their current names.",
+      "supporting_urls": [
+        "https://www.citypopulation.de/en/nepal/admin/"
+      ]
+    },
+    {
+      "id": 11,
+      "status_at_sampling": "confirmed",
+      "evidence": "The administrative table lists 77 entries marked District.",
+      "supporting_urls": [
+        "https://www.citypopulation.de/en/nepal/admin/"
+      ]
+    },
+    {
+      "id": 12,
+      "status_at_sampling": "corrected",
+      "evidence": "The municipal census table places Kathmandu first and gives the next four cities in the stated order.",
+      "supporting_urls": [
+        "https://www.citypopulation.de/en/nepal/cities/"
+      ]
+    },
+    {
+      "id": 13,
+      "status_at_sampling": "confirmed",
+      "evidence": "The census table places Pokhara second. The tourism pages place it in Gandaki and describe its lakes and mountain views.",
+      "supporting_urls": [
+        "https://www.citypopulation.de/en/nepal/cities/",
+        "https://ntb.gov.np/pokhara",
+        "https://ntb.gov.np/en/gandaki-province"
+      ]
+    },
+    {
+      "id": 14,
+      "status_at_sampling": "corrected",
+      "evidence": "The geography page lists four perennial rivers. Britannica uses Narayani for the Nepali stretch of the Gandak.",
+      "supporting_urls": [
+        "https://ntb.gov.np/plan-your-trip/about-nepal/geography",
+        "https://www.britannica.com/place/Gandak-River"
+      ]
+    },
+    {
+      "id": 15,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board identifies the longest river. The river portal measures the Karnali, and Britannica describes its longer continuation through India.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/karnali-province",
+        "https://nepalrivers.net/karnali-river-system/",
+        "https://www.britannica.com/place/Ghaghara-River"
+      ]
+    },
+    {
+      "id": 16,
+      "status_at_sampling": "confirmed",
+      "evidence": "The tourism pages identify the Pokhara lakes, Rara in Mugu, Tilicho in Manang and Gosaikunda in Rasuwa.",
+      "supporting_urls": [
+        "https://ntb.gov.np/plan-your-trip/about-nepal/geography",
+        "https://ntb.gov.np/pokhara",
+        "https://ntb.gov.np/en/gandaki-province",
+        "https://ntb.gov.np/gosainkunda--rasuwa"
+      ]
+    },
+    {
+      "id": 17,
+      "status_at_sampling": "dropped",
+      "evidence": "The articles report a proposed record for Kajin Sara and give inconsistent elevations. They provide no comprehensive comparison of Nepal’s high lakes.",
+      "supporting_urls": [
+        "https://www.indiatoday.in/world/story/newly-discovered-lake-in-nepal-likely-become-world-highest-1579446-2019-08-10",
+        "https://timesofindia.indiatimes.com/travel/destinations/kajin-sara-lake-discovered-in-nepal-gains-fame-as-the-highest-lake-in-the-world/articleshow/70771740.cms",
+        "https://en.wikipedia.org/wiki/Kajin_Sara_Lake"
+      ]
+    },
+    {
+      "id": 18,
+      "status_at_sampling": "confirmed",
+      "evidence": "The climate section describes subtropical Terai, temperate hills and snow and ice at high elevations.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal/Climate"
+      ]
+    },
+    {
+      "id": 19,
+      "status_at_sampling": "corrected",
+      "evidence": "The official climatology gives normal onset and withdrawal. The newspaper reports that monsoon rain makes up most of the annual total.",
+      "supporting_urls": [
+        "https://www.dhm.gov.np/uploads/dhm/climateService/monsoon_onset_and_withdrawal_dates_english.pdf",
+        "https://ntb.gov.np/plan-your-trip/about-nepal/climate",
+        "https://kathmandupost.com/climate-environment/2023/05/29/monsoon-likely-to-be-delayed-this-year"
+      ]
+    },
+    {
+      "id": 21,
+      "status_at_sampling": "corrected",
+      "evidence": "The city reference gives the elevation and names both rivers near their confluence.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Kathmandu"
+      ]
+    },
+    {
+      "id": 22,
+      "status_at_sampling": "confirmed",
+      "evidence": "The trekking page places the gorge between two 8,000-metre peaks and calls it exceptionally deep.",
+      "supporting_urls": [
+        "https://trade.ntb.gov.np/tourist-destination/annapurna-region/"
+      ]
+    },
+    {
+      "id": 23,
+      "status_at_sampling": "confirmed",
+      "evidence": "Britannica describes the southern plain. The park pages locate Chitwan and Bardiya in the Terai.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal",
+        "https://whc.unesco.org/en/list/284/",
+        "https://ntb.gov.np/en/bardiya-national-park"
+      ]
+    },
+    {
+      "id": 26,
+      "status_at_sampling": "confirmed",
+      "evidence": "The biography and history identify the Gorkha ruler and his conquests.",
+      "supporting_urls": [
+        "https://www.britannica.com/biography/Prithvi-Narayan-Shah",
+        "https://www.britannica.com/place/Nepal/History"
+      ]
+    },
+    {
+      "id": 28,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Kathmandu account dates its conquest to 1768. Britannica dates the end of the monarchy and period of Rana power.",
+      "supporting_urls": [
+        "https://www.ebsco.com/research-starters/geography-and-cartography/kathmandu-nepal/",
+        "https://en.wikipedia.org/wiki/Battle_of_Kathmandu",
+        "https://www.britannica.com/place/Nepal/History",
+        "https://www.britannica.com/place/Nepal/Fall-of-the-monarchy",
+        "https://www.britannica.com/event/Rana-era"
+      ]
+    },
+    {
+      "id": 30,
+      "status_at_sampling": "corrected",
+      "evidence": "The treaty text and reference cover the dates, cessions and Kali. The border report explains the differing interpretations.",
+      "supporting_urls": [
+        "https://en.wikisource.org/wiki/Treaty_of_Sugauli",
+        "https://www.britannica.com/event/Treaty-of-Sagauli",
+        "https://www.bbc.com/news/world-asia-52967452"
+      ]
+    },
+    {
+      "id": 31,
+      "status_at_sampling": "confirmed",
+      "evidence": "The history and Rana entry cover the hereditary prime ministers, dates and limited royal power.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal/History",
+        "https://www.britannica.com/event/Rana-era"
+      ]
+    },
+    {
+      "id": 37,
+      "status_at_sampling": "corrected",
+      "evidence": "The reporting dates and places the deaths, describes the official finding and records disagreement. Britannica confirms the succession.",
+      "supporting_urls": [
+        "https://www.theguardian.com/world/2001/jun/14/nepal",
+        "https://english.nepalnews.com/s/long-reads/the-other-side-of-the-royal-palace-massacre-story/",
+        "https://www.britannica.com/place/Nepal/Fall-of-the-monarchy"
+      ]
+    },
+    {
+      "id": 38,
+      "status_at_sampling": "corrected",
+      "evidence": "The UN human rights report summary gives the parties, years, deaths and missing people.",
+      "supporting_urls": [
+        "https://www.ohchr.org/en/documents/country-reports/nepal-conflict-report"
+      ]
+    },
+    {
+      "id": 41,
+      "status_at_sampling": "confirmed",
+      "evidence": "The election account gives April 10 and the seat outcome. Britannica confirms the Maoist plurality.",
+      "supporting_urls": [
+        "https://aceproject.org/today/feature-articles/nepal-constituent-assembly-elections-2008",
+        "https://www.britannica.com/place/Nepal/Fall-of-the-monarchy"
+      ]
+    },
+    {
+      "id": 42,
+      "status_at_sampling": "confirmed",
+      "evidence": "Article 307 dates commencement. Article 56 and Schedule 4 describe the federal units and provinces.",
+      "supporting_urls": [
+        "https://faolex.fao.org/docs/pdf/nep155698.pdf"
+      ]
+    },
+    {
+      "id": 43,
+      "status_at_sampling": "corrected",
+      "evidence": "USGS identifies the Gorkha sequence. Britannica documents date, damage and an approximate toll that includes deaths outside Nepal.",
+      "supporting_urls": [
+        "https://pubs.usgs.gov/publication/70175400",
+        "https://www.britannica.com/place/Nepal/Fall-of-the-monarchy",
+        "https://www.britannica.com/topic/Nepal-earthquake-of-2015"
+      ]
+    },
+    {
+      "id": 45,
+      "status_at_sampling": "confirmed",
+      "evidence": "The UN list gives Nepal’s admission date as 14 December 1955.",
+      "supporting_urls": [
+        "https://www.un.org/en/about-us/member-states"
+      ]
+    },
+    {
+      "id": 46,
+      "status_at_sampling": "corrected",
+      "evidence": "The history dates the Licchavis’ rise and describes the inscriptions from 500 to 700 CE.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal/History"
+      ]
+    },
+    {
+      "id": 47,
+      "status_at_sampling": "corrected",
+      "evidence": "The history follows the Malla kingdoms to the Gorkha conquest. UNESCO describes the palace square monuments.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal/History",
+        "https://whc.unesco.org/en/list/121/"
+      ]
+    },
+    {
+      "id": 48,
+      "status_at_sampling": "corrected",
+      "evidence": "The history places Kirati rule before the Licchavis and describes gaps in evidence.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal/History"
+      ]
+    },
+    {
+      "id": 49,
+      "status_at_sampling": "corrected",
+      "evidence": "UNESCO identifies Lumbini and uses a different birth chronology from Britannica.",
+      "supporting_urls": [
+        "https://whc.unesco.org/en/list/666/",
+        "https://www.britannica.com/biography/Buddha-founder-of-Buddhism"
+      ]
+    },
+    {
+      "id": 50,
+      "status_at_sampling": "corrected",
+      "evidence": "The journal article identifies the marriage and religious role as tradition and discusses uncertain historicity.",
+      "supporting_urls": [
+        "https://www.nepjol.info/index.php/sirjana/article/download/44437/33500/130724"
+      ]
+    },
+    {
+      "id": 52,
+      "status_at_sampling": "corrected",
+      "evidence": "The constitution describes the presidential office and electoral college.",
+      "supporting_urls": [
+        "https://www.constituteproject.org/constitution/Nepal_2015",
+        "https://www.britannica.com/place/Nepal/Government-and-society"
+      ]
+    },
+    {
+      "id": 58,
+      "status_at_sampling": "confirmed",
+      "evidence": "Articles 6 and 7 identify the federal official language, mother tongues and provincial language provisions.",
+      "supporting_urls": [
+        "https://www.constituteproject.org/constitution/Nepal_2015"
+      ]
+    },
+    {
+      "id": 61,
+      "status_at_sampling": "corrected",
+      "evidence": "Article 9 names Rhododendron arboreum.",
+      "supporting_urls": [
+        "https://www.constituteproject.org/constitution/Nepal_2015"
+      ]
+    },
+    {
+      "id": 63,
+      "status_at_sampling": "corrected",
+      "evidence": "Article 9 names the cow. Britannica explains its religious significance.",
+      "supporting_urls": [
+        "https://www.constituteproject.org/constitution/Nepal_2015",
+        "https://www.britannica.com/topic/sanctity-of-the-cow"
+      ]
+    },
+    {
+      "id": 64,
+      "status_at_sampling": "confirmed",
+      "evidence": "Article 9 names crimson.",
+      "supporting_urls": [
+        "https://www.constituteproject.org/constitution/Nepal_2015"
+      ]
+    },
+    {
+      "id": 65,
+      "status_at_sampling": "corrected",
+      "evidence": "The article reports the 2017 cabinet decision about volleyball.",
+      "supporting_urls": [
+        "https://thehimalayantimes.com/sports/volleyball-declared-national-game"
+      ]
+    },
+    {
+      "id": 67,
+      "status_at_sampling": "corrected",
+      "evidence": "The history dates the monarchy’s end, the constitution describes a secular republic and the census religion table records a Hindu majority.",
+      "supporting_urls": [
+        "https://www.britannica.com/place/Nepal/Government-and-society",
+        "https://www.constituteproject.org/constitution/Nepal_2015",
+        "https://lahurnip.org/uploads/resource/file/caste-ethnicity-report-nphc-2021.pdf"
+      ]
+    },
+    {
+      "id": 70,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board identifies Shiva and the Bagmati. UNESCO lists Pashupati as a monument zone.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/pashupatinath",
+        "https://whc.unesco.org/en/list/121/"
+      ]
+    },
+    {
+      "id": 71,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board describes the stupa’s size and religious role. UNESCO confirms its prominence.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/boudha",
+        "https://whc.unesco.org/en/list/121/"
+      ]
+    },
+    {
+      "id": 73,
+      "status_at_sampling": "corrected",
+      "evidence": "UNESCO describes the temple and pillar and identifies the birthplace. The references use different birth chronologies.",
+      "supporting_urls": [
+        "https://whc.unesco.org/en/list/666/",
+        "https://www.britannica.com/biography/Buddha-founder-of-Buddhism"
+      ]
+    },
+    {
+      "id": 74,
+      "status_at_sampling": "confirmed",
+      "evidence": "UNESCO’s Nepal listing contains four inscribed properties with the four names given.",
+      "supporting_urls": [
+        "https://whc.unesco.org/en/statesparties/np"
+      ]
+    },
+    {
+      "id": 76,
+      "status_at_sampling": "corrected",
+      "evidence": "The festival page identifies the Kathmandu Kumari as a Newar girl representing Taleju and describes the chariot procession.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/indra-jatra"
+      ]
+    },
+    {
+      "id": 79,
+      "status_at_sampling": "confirmed",
+      "evidence": "The dress references describe the sari, gunyu cholo and red-bordered Newar haku patasi.",
+      "supporting_urls": [
+        "https://symbols.thenepal.io/national-dress/",
+        "https://nepal-tourism.com/blog/traditional-nepali-dress"
+      ]
+    },
+    {
+      "id": 81,
+      "status_at_sampling": "corrected",
+      "evidence": "The museum describes the curved Gurkha knife and cites period evidence of everyday use.",
+      "supporting_urls": [
+        "https://www.nam.ac.uk/explore/gurkhas"
+      ]
+    },
+    {
+      "id": 83,
+      "status_at_sampling": "corrected",
+      "evidence": "The census thematic report states the count of 142 caste and ethnic groups.",
+      "supporting_urls": [
+        "https://lahurnip.org/uploads/resource/file/caste-ethnicity-report-nphc-2021.pdf"
+      ]
+    },
+    {
+      "id": 84,
+      "status_at_sampling": "confirmed",
+      "evidence": "Britannica describes Sherpa origins, Solu-Khumbu, Buddhism and mountaineering.",
+      "supporting_urls": [
+        "https://www.britannica.com/topic/Sherpa-people"
+      ]
+    },
+    {
+      "id": 85,
+      "status_at_sampling": "corrected",
+      "evidence": "The references describe the valley community, its language and the stated arts and crafts.",
+      "supporting_urls": [
+        "https://www.britannica.com/topic/Newar",
+        "https://www.britannica.com/place/Nepal/People"
+      ]
+    },
+    {
+      "id": 86,
+      "status_at_sampling": "corrected",
+      "evidence": "Britannica locates the Tharu in the Terai and describes agriculture as a livelihood.",
+      "supporting_urls": [
+        "https://www.britannica.com/topic/Tharu"
+      ]
+    },
+    {
+      "id": 87,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Tourism Board describes the autumn harvest festival, its two-week duration and the offering of tika and blessings.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/dashain"
+      ]
+    },
+    {
+      "id": 88,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Tourism Board lays out five days and names the animals, Laxmi and the sibling observance.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/tihar"
+      ]
+    },
+    {
+      "id": 91,
+      "status_at_sampling": "corrected",
+      "evidence": "The festival page gives the lunar timing and the three events it commemorates.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/buddha-jayanti"
+      ]
+    },
+    {
+      "id": 94,
+      "status_at_sampling": "corrected",
+      "evidence": "The festival pages connect Biska or Bisket with the New Year and chariot processions in Bhaktapur.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/welcome-to-nepali-new-year-2083",
+        "https://www.worldnomads.com/explore/southern-asia/nepal/festivals-in-nepal-you-cant-miss"
+      ]
+    },
+    {
+      "id": 95,
+      "status_at_sampling": "corrected",
+      "evidence": "The temple page describes the night of Shiva and the gathering at Pashupatinath.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/pashupatinath"
+      ]
+    },
+    {
+      "id": 97,
+      "status_at_sampling": "corrected",
+      "evidence": "The festival page describes bathing, changing sacred threads and tying wrist threads on the full moon.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/janai-purnima"
+      ]
+    },
+    {
+      "id": 98,
+      "status_at_sampling": "corrected",
+      "evidence": "The festival page describes remembrance, cow costumes and public performances in July or August.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/gai-jatra"
+      ]
+    },
+    {
+      "id": 99,
+      "status_at_sampling": "corrected",
+      "evidence": "The festival accounts place the chariot in Patan and connect the deity with rain and harvest.",
+      "supporting_urls": [
+        "https://www.thirdrockadventures.com/travel-guide/rato-machhindranath-jatra",
+        "https://en.wikipedia.org/wiki/Rato_Machhindranath_Jatra"
+      ]
+    },
+    {
+      "id": 102,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board describes dal bhat as a staple and calls gundruk one national dish. The food reference calls dal bhat the national dish.",
+      "supporting_urls": [
+        "https://ntb.gov.np/things-to-do/food-&-culinary",
+        "https://www.internationalcuisine.com/nepali-dal-bhat/"
+      ]
+    },
+    {
+      "id": 103,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board describes common momo preparations. The recipe shows how khote momo is steamed then pan-fried.",
+      "supporting_urls": [
+        "https://ntb.gov.np/things-to-do/food-&-culinary",
+        "https://nepalesetaste.com/recipes/khote-momo/"
+      ]
+    },
+    {
+      "id": 105,
+      "status_at_sampling": "corrected",
+      "evidence": "The food references describe lactic fermentation, dried greens, sour flavour and serving uses.",
+      "supporting_urls": [
+        "https://www.fao.org/4/x0560e/x0560e10.htm",
+        "https://www.greatkathmandu.com/food-guides/gundruk-fermented-greens/"
+      ]
+    },
+    {
+      "id": 106,
+      "status_at_sampling": "confirmed",
+      "evidence": "The sources describe stirring flour into hot water and list grains, hill and mountain use and accompaniments.",
+      "supporting_urls": [
+        "https://ntb.gov.np/things-to-do/food-&-culinary",
+        "https://globalpressjournal.com/asia/nepal/dhindo-traditional-buckwheat-porridge-gains-popularity-kathmandu-restaurants/",
+        "https://www.greatkathmandu.com/food-guides/dhindo-nepali-staple/"
+      ]
+    },
+    {
+      "id": 108,
+      "status_at_sampling": "corrected",
+      "evidence": "The article describes the rice-flour dumpling, sugarcane filling and Newar festival.",
+      "supporting_urls": [
+        "https://nepaltraveller.com/sidetrack/yomari-a-traditional-newar-delicacy"
+      ]
+    },
+    {
+      "id": 109,
+      "status_at_sampling": "corrected",
+      "evidence": "The tea guide describes Nepali usage and common milk, sugar and spice preparations.",
+      "supporting_urls": [
+        "https://www.greatkathmandu.com/food-guides/nepali-chiya-tea/"
+      ]
+    },
+    {
+      "id": 110,
+      "status_at_sampling": "corrected",
+      "evidence": "The food references describe the drink, its Limbu association, fermented millet and the drinking vessel and straw.",
+      "supporting_urls": [
+        "https://www.atlasobscura.com/foods/tongba-millet-beer-nepal",
+        "https://en.wikipedia.org/wiki/Tongba"
+      ]
+    },
+    {
+      "id": 111,
+      "status_at_sampling": "corrected",
+      "evidence": "The Oxford reference defines raksi as a distilled Himalayan spirit and lists grains.",
+      "supporting_urls": [
+        "https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-1164"
+      ]
+    },
+    {
+      "id": 114,
+      "status_at_sampling": "corrected",
+      "evidence": "The recipe describes dried buffalo or goat meat and serving it fried with spices.",
+      "supporting_urls": [
+        "https://delishglobe.com/recipe/nepali-sukuti-dried-spiced-meat/"
+      ]
+    },
+    {
+      "id": 115,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Newar reference lists the occasions and the ingredients of the platter.",
+      "supporting_urls": [
+        "https://www.newar.com.np/samay-baji-%E0%A4%B8%E0%A4%AE%E0%A4%AF%E0%A5%8D-%E0%A4%AC%E0%A4%9C%E0%A4%BF/"
+      ]
+    },
+    {
+      "id": 116,
+      "status_at_sampling": "corrected",
+      "evidence": "The recipe chills sweetened yogurt with cardamom and uses pistachios as a garnish.",
+      "supporting_urls": [
+        "https://togetherwomenrise.org/recipes/sikarni-spiced-sweet-yogurt-pistachio-dessert/"
+      ]
+    },
+    {
+      "id": 118,
+      "status_at_sampling": "confirmed",
+      "evidence": "The census language tables rank Nepali first by mother tongue. The language summary covers its wider use.",
+      "supporting_urls": [
+        "https://censusresults.nsonepal.gov.np/files/result-folder/Language%20in%20Nepal.pdf",
+        "https://amarnepal.com/people/languages"
+      ]
+    },
+    {
+      "id": 119,
+      "status_at_sampling": "confirmed",
+      "evidence": "Britannica lists Nepali, Hindi, Marathi and Sanskrit among the languages written in Devanagari.",
+      "supporting_urls": [
+        "https://www.britannica.com/topic/Devanagari"
+      ]
+    },
+    {
+      "id": 120,
+      "status_at_sampling": "confirmed",
+      "evidence": "The national census report gives the final enumerated population of 29,164,578.",
+      "supporting_urls": [
+        "https://censusresults.nsonepal.gov.np/files/result-folder/National%20Report_English.pdf"
+      ]
+    },
+    {
+      "id": 121,
+      "status_at_sampling": "confirmed",
+      "evidence": "The census and language summary place Maithili second at 11.05 percent and identify its prevalence in Madhesh.",
+      "supporting_urls": [
+        "https://censusresults.nsonepal.gov.np/files/result-folder/Language%20in%20Nepal.pdf",
+        "https://amarnepal.com/people/languages"
+      ]
+    },
+    {
+      "id": 122,
+      "status_at_sampling": "corrected",
+      "evidence": "The phrase guide gives both expressions and their meanings.",
+      "supporting_urls": [
+        "https://nepaligo.com/phrases/thank-you"
+      ]
+    },
+    {
+      "id": 123,
+      "status_at_sampling": "corrected",
+      "evidence": "The public broadcaster dates the new year. The city calendar uses Bikram Sambat for municipal dates.",
+      "supporting_urls": [
+        "https://radionepalonline.com/en/2026/04/14/428138.html",
+        "https://kathmandu.gov.np/en/calendar"
+      ]
+    },
+    {
+      "id": 124,
+      "status_at_sampling": "corrected",
+      "evidence": "The calendar references give the 879 era and Newar usage. The 2023 report records the announcement about documents.",
+      "supporting_urls": [
+        "https://english.khabarhub.com/2023/11/325837/",
+        "https://www.nepalsambat.com/",
+        "https://en.wikipedia.org/wiki/Nepal_Sambat"
+      ]
+    },
+    {
+      "id": 125,
+      "status_at_sampling": "corrected",
+      "evidence": "The April report gives the office and school policy. The December account documents exceptions in practice.",
+      "supporting_urls": [
+        "https://english.nepalnews.com/s/nation/government-declares-saturday-sunday-holidays-for-gov-offices/",
+        "https://www.aryanage.com/article/52019/nepal-school-holidays-in-crisis-private-schools-hold-classes-on"
+      ]
+    },
+    {
+      "id": 126,
+      "status_at_sampling": "corrected",
+      "evidence": "The military and historical references trace British service from 1815, regiments in India and the Singapore contingent in 1949.",
+      "supporting_urls": [
+        "https://www.army.mod.uk/learn-and-explore/about-the-army/corps-regiments-and-units/brigade-of-gurkhas/",
+        "https://www.gwt.org.uk/news/gurkha-regiments/",
+        "https://en.wikipedia.org/wiki/Gorkha_regiments_(India)"
+      ]
+    },
+    {
+      "id": 127,
+      "status_at_sampling": "corrected",
+      "evidence": "The parks department names the park. Two reports identify it as the thirteenth and date its establishment to 2025.",
+      "supporting_urls": [
+        "https://www.dnpwc.gov.np/content/50/chayanath-national-park/",
+        "https://tourisminfonepal.com/chhayanath-nepals-13th-newest-national-park/",
+        "https://enticinghimalayas.com/en/blog/national-parks-in-nepal-complete-guide"
+      ]
+    },
+    {
+      "id": 128,
+      "status_at_sampling": "corrected",
+      "evidence": "UNESCO dates the first park and identifies the rhinos and tigers. The wildlife report documents gharials in its rivers.",
+      "supporting_urls": [
+        "https://whc.unesco.org/en/list/284/",
+        "https://news.mongabay.com/2019/11/rare-fish-eating-crocodile-confirmed-nesting-in-southwest-nepal-after-37-years/"
+      ]
+    },
+    {
+      "id": 129,
+      "status_at_sampling": "corrected",
+      "evidence": "The park page places it in the Terai and lists tigers, rhinos and elephants.",
+      "supporting_urls": [
+        "https://ntb.gov.np/bardiya-national-park"
+      ]
+    },
+    {
+      "id": 130,
+      "status_at_sampling": "confirmed",
+      "evidence": "UNESCO dates establishment and inscription, and the park pages identify Sherpa settlements and the two species.",
+      "supporting_urls": [
+        "https://whc.unesco.org/en/list/120/",
+        "https://ntb.gov.np/sagarmatha-national-park"
+      ]
+    },
+    {
+      "id": 132,
+      "status_at_sampling": "corrected",
+      "evidence": "The July report gives 429 from the latest national count and 355 from 2022.",
+      "supporting_urls": [
+        "https://kathmandupost.com/national/2026/07/29/nepal-s-tiger-population-rises-to-429-latest-census-shows"
+      ]
+    },
+    {
+      "id": 133,
+      "status_at_sampling": "corrected",
+      "evidence": "The assessment summary reports an estimate of 397 from seven study regions.",
+      "supporting_urls": [
+        "https://www.worldwildlife.org/news/stories/in-nepal-new-snow-leopard-numbers-show-stable-population/"
+      ]
+    },
+    {
+      "id": 138,
+      "status_at_sampling": "confirmed",
+      "evidence": "The sources describe the largest freshwater lake, its location in Rara National Park and the approximate elevation.",
+      "supporting_urls": [
+        "https://ntb.gov.np/rara",
+        "https://amarnepal.com/lakes/rara"
+      ]
+    },
+    {
+      "id": 141,
+      "status_at_sampling": "corrected",
+      "evidence": "The history and biography identify both climbers and give the first confirmed summit date.",
+      "supporting_urls": [
+        "https://nzhistory.govt.nz/edmund-hillary-and-tensing-norgay-reach-summit-of-everest",
+        "https://www.britannica.com/biography/Tenzing-Norgay"
+      ]
+    },
+    {
+      "id": 142,
+      "status_at_sampling": "confirmed",
+      "evidence": "The biography identifies Norgay as a Sherpa mountaineer and describes the successful ascent with Hillary.",
+      "supporting_urls": [
+        "https://www.britannica.com/biography/Tenzing-Norgay"
+      ]
+    },
+    {
+      "id": 144,
+      "status_at_sampling": "confirmed",
+      "evidence": "The mountaineering report confirms the first ascent and death during descent. The foundation records her national recognition.",
+      "supporting_urls": [
+        "https://gripped.com/video/new-documentary-on-first-nepalese-woman-up-everest/",
+        "https://pasanglhamufoundation.org/"
+      ]
+    },
+    {
+      "id": 145,
+      "status_at_sampling": "corrected",
+      "evidence": "The record and chronology give the 2019 time. Purja describes the two summit points in his own account.",
+      "supporting_urls": [
+        "https://www.guinnessworldrecords.com/news/2021/12/14-peaks-all-the-records-nims-purja-broke-in-new-netflix-documentary-684255",
+        "https://english.nepalnews.com/s/travel-tourism/timeline-the-life-and-career-of-nirmal-nims-purja/",
+        "https://www.nimsdai.com/post/mountain-did-not-move-our-knoweledge-did"
+      ]
+    },
+    {
+      "id": 146,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board traces the route from Lukla through Gorak Shep to the camp.",
+      "supporting_urls": [
+        "https://ntb.gov.np/everest-base-camp"
+      ]
+    },
+    {
+      "id": 148,
+      "status_at_sampling": "corrected",
+      "evidence": "The route descriptions identify the Annapurna circuit, the pass and the contrast between the greener and drier sides.",
+      "supporting_urls": [
+        "https://trade.ntb.gov.np/tourist-destination/annapurna-region/",
+        "https://ntb.gov.np/fr/annapurna"
+      ]
+    },
+    {
+      "id": 149,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Tourism Board gives the pass as the circuit’s high point at 5,416 metres.",
+      "supporting_urls": [
+        "https://trade.ntb.gov.np/tourist-destination/annapurna-region/"
+      ]
+    },
+    {
+      "id": 150,
+      "status_at_sampling": "corrected",
+      "evidence": "The route descriptions identify the start, villages, vegetation, meadows and extensions near Kyanjin Gompa.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/top-trekking-destination-in-nepal-for-the-ultimate-himalayan-experience",
+        "https://www.thelongestwayhome.com/travel-resources/trekking/langtang-valley-trek.html"
+      ]
+    },
+    {
+      "id": 151,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Tourism Board gives the route, height and special permit. The immigration notice coverage confirms the licensed guide rule.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/top-trekking-destination-in-nepal-for-the-ultimate-himalayan-experience",
+        "https://kathmandupost.com/national/2026/03/22/immigration-eases-rules-for-solo-trekkers-in-restricted-areas"
+      ]
+    },
+    {
+      "id": 154,
+      "status_at_sampling": "corrected",
+      "evidence": "The trekking guide describes clearer autumn skies and clouds that often develop on spring afternoons.",
+      "supporting_urls": [
+        "https://worldexpeditions.com/Blog/when-to-go-trekking-in-nepal"
+      ]
+    },
+    {
+      "id": 155,
+      "status_at_sampling": "corrected",
+      "evidence": "The aviation authority gives the runway as 527 metres and identifies Lukla as an Everest gateway.",
+      "supporting_urls": [
+        "https://caanepal.gov.np/storage/app/media/airport%20profile%202020%20updated/in%20operation/TENZING-HILLARY-AIRPORT.pdf"
+      ]
+    },
+    {
+      "id": 156,
+      "status_at_sampling": "confirmed",
+      "evidence": "UNESCO lists the square as a monument zone. The Tourism Board names the palace and other buildings.",
+      "supporting_urls": [
+        "https://whc.unesco.org/en/list/121/",
+        "https://ntb.gov.np/kathmandu-durbar-square"
+      ]
+    },
+    {
+      "id": 160,
+      "status_at_sampling": "corrected",
+      "evidence": "The Pokhara guide describes the mountain reflected in Phewa Lake. The temple page locates it on the island.",
+      "supporting_urls": [
+        "https://ntb.gov.np/pokhara",
+        "https://ntb.gov.np/taal-barahi--kaski"
+      ]
+    },
+    {
+      "id": 164,
+      "status_at_sampling": "corrected",
+      "evidence": "The tourism entry gives elevation, the two faiths, water spouts and the Jwala Mai flame.",
+      "supporting_urls": [
+        "https://ntb.gov.np/muktinath--mustang"
+      ]
+    },
+    {
+      "id": 165,
+      "status_at_sampling": "corrected",
+      "evidence": "The tourism pages describe the Everest staging town, market and acclimatisation. Published elevations differ slightly.",
+      "supporting_urls": [
+        "https://ntb.gov.np/namche-bazaar",
+        "https://nepaltraveller.com/sidetrack/namche-bazaar-the-vibrant-sherpa-capital"
+      ]
+    },
+    {
+      "id": 167,
+      "status_at_sampling": "corrected",
+      "evidence": "The news report describes the collapse, the April 2021 inauguration and September 2024 reopening.",
+      "supporting_urls": [
+        "https://english.onlinekhabar.com/dharahara-opens-to-public-from-thrusday.html"
+      ]
+    },
+    {
+      "id": 168,
+      "status_at_sampling": "confirmed",
+      "evidence": "The Tourism Board names Kathmandu, hotels, restaurants, souvenirs and trekking gear.",
+      "supporting_urls": [
+        "https://ntb.gov.np/en/thamel"
+      ]
+    },
+    {
+      "id": 172,
+      "status_at_sampling": "corrected",
+      "evidence": "The central bank gives the current 1.60 parity and the starting years of the peg and rate.",
+      "supporting_urls": [
+        "https://www.nrb.org.np/contents/uploads/2026/03/Macroeconomic-Report-February-2026.pdf"
+      ]
+    },
+    {
+      "id": 173,
+      "status_at_sampling": "confirmed",
+      "evidence": "The bank’s own pages identify it as the central bank, date it to 1956 and give the central office address.",
+      "supporting_urls": [
+        "https://www.nrb.org.np/about/",
+        "https://www.nrb.org.np/contact/"
+      ]
+    },
+    {
+      "id": 174,
+      "status_at_sampling": "corrected",
+      "evidence": "The central bank’s preliminary GDP table gives the three sector shares.",
+      "supporting_urls": [
+        "https://www.nrb.org.np/red/current-macroeconomic-and-financial-situation-english-based-on-annual-data-of-2025-26/"
+      ]
+    },
+    {
+      "id": 175,
+      "status_at_sampling": "corrected",
+      "evidence": "The World Bank indicator gives 32.312 percent for 2025, which rounds to 32.3.",
+      "supporting_urls": [
+        "https://api.worldbank.org/v2/country/NPL/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&mrv=4"
+      ]
+    },
+    {
+      "id": 176,
+      "status_at_sampling": "corrected",
+      "evidence": "The annual report coverage and the Tourism Board’s November release give the two arrival counts.",
+      "supporting_urls": [
+        "https://thehimalayantimes.com/ampArticle/1036012",
+        "https://trade.ntb.gov.np/wp-content/uploads/2026/12/November-2026.jpg.pdf"
+      ]
+    },
+    {
+      "id": 177,
+      "status_at_sampling": "corrected",
+      "evidence": "The article compares the cited 83,000 MW estimate and the 2019 commission estimate of 72,544 MW gross.",
+      "supporting_urls": [
+        "https://asianews.network/can-nepal-harness-its-huge-hydropower-potential/"
+      ]
+    },
+    {
+      "id": 178,
+      "status_at_sampling": "confirmed",
+      "evidence": "The operating project profile gives its size and ranking, and the commissioning report dates full operation.",
+      "supporting_urls": [
+        "https://www.spotlightnepal.com/2021/09/23/upper-tamakosi-hydropower-operation-capacity/",
+        "https://amarnepal.com/hydro/upper-tamakoshi"
+      ]
+    },
+    {
+      "id": 179,
+      "status_at_sampling": "confirmed",
+      "evidence": "The report documents export sales to India and the seasonal Bangladesh deliveries via India.",
+      "supporting_urls": [
+        "https://kathmandupost.com/money/2026/11/29/despite-floods-nepal-exported-electricity-worth-rs20-48-billion-in-four-months"
+      ]
+    },
+    {
+      "id": 180,
+      "status_at_sampling": "corrected",
+      "evidence": "The report quotes the aviation authority’s 11-month totals and the domestic and international breakdown.",
+      "supporting_urls": [
+        "https://myrepublica.nagariknetwork.com/news/tia-operates-beyond-capacity-as-passenger-numbers-reach-78-million-40-25.html"
+      ]
+    },
+    {
+      "id": 182,
+      "status_at_sampling": "corrected",
+      "evidence": "The May 2022 report gives the opening, airport order and location.",
+      "supporting_urls": [
+        "https://english.onlinekhabar.com/nepal-second-international-airport.html"
+      ]
+    },
+    {
+      "id": 185,
+      "status_at_sampling": "corrected",
+      "evidence": "The university dates its establishment to 1959. The campus history documents college teaching in 1918.",
+      "supporting_urls": [
+        "https://tu.edu.np/pages/office-of-the-vc-97",
+        "https://trc.tu.edu.np/pages/history-1336"
+      ]
+    },
+    {
+      "id": 187,
+      "status_at_sampling": "corrected",
+      "evidence": "The article identifies the Adikavi title and the Nepali Ramayana translation.",
+      "supporting_urls": [
+        "https://www.newsbharati.com/Encyc/2022/7/13/Adikavi-Jayanti.html"
+      ]
+    },
+    {
+      "id": 188,
+      "status_at_sampling": "corrected",
+      "evidence": "The literary article discusses Muna Madan. The biography gives the title Mahakavi and lists Shakuntala.",
+      "supporting_urls": [
+        "https://www.nepjol.info/index.php/pprmj/article/download/67616/51492/197692",
+        "https://www.imnepal.com/laxmi-prasad-devkota-nepali-literature-biography/"
+      ]
+    },
+    {
+      "id": 189,
+      "status_at_sampling": "confirmed",
+      "evidence": "The biographical article states Koirala’s election distinction and lists Sumnima and Narendra Dai.",
+      "supporting_urls": [
+        "https://english.pardafas.com/112th-birth-anniversary-of-bp-koirala-being-observed/"
+      ]
+    },
+    {
+      "id": 190,
+      "status_at_sampling": "corrected",
+      "evidence": "The bookseller identifies the novel, translation and Bikram Sambat award year.",
+      "supporting_urls": [
+        "https://kitabyatra.com/book/shireeshko-phool/"
+      ]
+    },
+    {
+      "id": 192,
+      "status_at_sampling": "corrected",
+      "evidence": "The art references describe a rolled religious painting on fabric and give subjects and pigment material.",
+      "supporting_urls": [
+        "https://www.christies.com/en/stories/collecting-guide-himalayan-paintings-7406393fbd60477e9cd3f3b672d48e14",
+        "https://www.britannica.com/art/thang-ka"
+      ]
+    },
+    {
+      "id": 193,
+      "status_at_sampling": "corrected",
+      "evidence": "The tourism and news articles locate Mithila art. The museum discusses Newar religious painting and examples of paubha.",
+      "supporting_urls": [
+        "https://ntb.gov.np/mithila-art",
+        "https://www.metmuseum.org/essays/nepalese-painting",
+        "https://english.onlinekhabar.com/mithila-art-is-flourishing-in-nepal-but-it-has-a-long-way-to-go-to-be-on-a-par-with-paubha-and-thangka.html"
+      ]
+    },
+    {
+      "id": 194,
+      "status_at_sampling": "corrected",
+      "evidence": "The sports coverage discusses all three sports and identifies volleyball as the national sport.",
+      "supporting_urls": [
+        "https://kathmandupost.com/sports/2020/02/22/athletes-spend-the-best-years-of-their-lives-playing-sports-but-are-often-left-with-little-to-retire-on",
+        "https://nepaliculturalheritage.com/volleyball/"
+      ]
+    },
+    {
+      "id": 195,
+      "status_at_sampling": "corrected",
+      "evidence": "The ICC group preview lists the prior appearances and its match coverage documents Nepal playing in 2026.",
+      "supporting_urls": [
+        "https://www.bbc.com/sport/cricket/articles/c93jnjk2e2go",
+        "https://www.icc-cricket.com/media-releases/icc-men-s-t20-world-cup-2026-group-c-preview"
+      ]
+    },
+    {
+      "id": 196,
+      "status_at_sampling": "corrected",
+      "evidence": "The stadium report describes its role as a traditional national venue and the moving of home fixtures.",
+      "supporting_urls": [
+        "https://kathmandupost.com/football/2025/08/29/is-dasharath-stadium-nearing-its-end-as-nepal-s-home-of-football"
+      ]
+    },
+    {
+      "id": 197,
+      "status_at_sampling": "confirmed",
+      "evidence": "The ITU directory lists Nepal at +977. The driving guide gives left-side traffic.",
+      "supporting_urls": [
+        "https://www.itu.int/oth/T0202.aspx?parent=T0202",
+        "https://www.idp-usa.com/driving-rules/nepal"
+      ]
+    },
+    {
+      "id": 198,
+      "status_at_sampling": "corrected",
+      "evidence": "The Tourism Board lists entry points, the advance form and visa exemption with identification for Indian travellers.",
+      "supporting_urls": [
+        "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa"
+      ]
+    }
+  ]
+}

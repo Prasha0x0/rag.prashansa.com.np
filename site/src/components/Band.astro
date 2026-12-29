@@ -1,0 +1,10 @@
+---
+interface Props { number: string; label: string }
+const {number,label} = Astro.props;
+---
+<figure class="band"><slot/><figcaption><b>Fig. {number}</b> · {label}</figcaption></figure>
+<style>
+.band{margin:0;background:var(--film-ground);color:var(--film-text)}
+.band :global(svg),.band :global(img){width:100%;height:auto;display:block}
+.band figcaption{max-width:1180px;margin:auto;padding:14px var(--gutter);border-color:color-mix(in srgb,currentColor 30%,transparent)}
+</style>

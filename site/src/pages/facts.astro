@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Sources from '../components/Sources.astro';
+import facts from '../data/facts.json';
+import audit from '../data/facts_audit.json';
+
+const groupSize = 20;
+const groups = Array.from({ length: Math.ceil(facts.length / groupSize) }, (_, i) =>
+  facts.slice(i * groupSize, (i + 1) * groupSize));
+---
+<Base title="Fact register">
+  <article class="spread">
+    <p class="kicker">Source register · {audit.date}</p>
+    <h1>The facts</h1>
+    <p>The register contains {facts.length} reviewed records. Every original question has a row.
+      I show the reason for a removal where a record has no verified answer.
+      Use your browser’s Find command to search the whole register.</p>
+    <label class="js-only" for="filter">Filter by question, answer, source or status</label>
+    <input class="js-only" id="filter" type="search"/>
+    <output id="matches" aria-live="polite"></output>
+    {groups.map(group => (
+      <div class="register-section table-wrap">
+        <table class="register" role="table">
+          <caption>Records {group[0].id} to {group.at(-1)!.id}</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Record</th><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Evidence</th></tr></thead>
+          <tbody role="rowgroup">{group.map(f => (
+            <tr role="row" id={'fact-' + f.id}>
+              <th scope="row" role="rowheader"><small>#{f.id} · {f.topic}</small>{f.question}</th>
+              <td role="cell"><b>{f.status}</b><p>{f.answer || f.reason}</p></td>
+              <td role="cell"><Sources sources={f.sources}/>
+                <small>As of {f.as_of} · Checked {f.sources[0]?.checked ?? audit.date}</small>
+              </td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    ))}
+  </article>
+</Base>
+<script>
+  const filter = document.querySelector<HTMLInputElement>('#filter')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('.register-section')].map(section => ({
+    section,
+    rows: [...section.querySelectorAll<HTMLTableRowElement>('tbody tr')].map(row => ({
+      row, text: row.textContent.toLowerCase(),
+    })),
+  }));
+  filter.oninput = () => {
+    const term = filter.value.trim().toLowerCase();
+    let count = 0;
+    for (const { section, rows } of groups) {
+      let matches = 0;
+      for (const { row, text } of rows) {
+        row.hidden = !text.includes(term);
+        if (!row.hidden) matches++;
+      }
+      section.hidden = matches === 0;
+      count += matches;
+    }
+    document.querySelector('#matches')!.textContent = count + ' matching records';
+  };
+</script>

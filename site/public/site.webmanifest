@@ -1,0 +1,15 @@
+{
+  "name": "Ask Nepal",
+  "short_name": "Ask Nepal",
+  "description": "Ask a question in Nepali or English and follow sourced candidate passages across a relief of Nepal.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#f7f2e6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+---
+import {lampName} from "../scene/label";
+import config from '../../site.config.mjs';
+import data from '../data/film.json';
+import '../styles/film.css';
+import '../styles/dusk.css';
+import '../scene/annotations.css';
+import relief from '../data/relief_profile.json';
+const {film}=config;
+const first=data.questions[0];
+---
+<section id="film" aria-labelledby="film-title" tabindex="0">
+<div class="film-screen">
+ <div class="film-art"><picture class="film-poster"><source media="(max-aspect-ratio:8/9) and (prefers-color-scheme:light)" srcset={'/film-stills/'+first.id+'/phone-day-1.jpg'}/><source media="(max-aspect-ratio:8/9)" srcset={'/film-stills/'+first.id+'/phone-1.jpg'}/><source media="(prefers-color-scheme:light)" srcset={'/film-stills/'+first.id+'/desktop-day-1.jpg'}/><img width="1200" height="675" src={'/film-stills/'+first.id+'/desktop-1.jpg'} alt="" fetchpriority="high"/></picture><div class="film-stills"></div>
+ {data.questions.map((q,i)=>{const hits=q.hits.map(h=>data.facts.find(f=>f.id===h.id)!);return <div class="still-notes relief-notes" hidden={i!==0} data-still-question={q.id}>
+ <div class="relief-sentence" lang={q.group==='nepali'?'ne':'en'}>{q.question}</div>
+ <div class="relief-ranks">{hits.map((f,k)=><div class="relief-tick"><b>{k===0 ? "Closest · " : (k+1)+". "}{lampName(f)}</b><small>Distance {q.hits[k].distance.toFixed(3)}</small></div>)}</div>
+ <div class="relief-answer"><small>Closest passage · {hits[0].place?.name??hits[0].topic}</small><p>{hits[0].answer}</p><a href={hits[0].sources[0].url}>{hits[0].sources[0].publisher}</a></div></div>})}</div>
+ <div class="film-copy"><p class="kicker">A field guide to meaning</p><h1 id="film-title">Ask Nepal</h1>
+ {film.chapters.map((c,i)=><div class="film-cue" hidden={i!==0}><h2>{c.title}</h2><p>{c.detail}</p></div>)}
+ <label class="take js-only" for="take">Film question</label><select class="js-only" id="take" aria-label="Film question">{data.questions.map(q=><option value={q.id} lang={q.group==='nepali'?'ne':'en'}>{q.question}</option>)}</select>
+ </div>
+ <div class="film-path" aria-hidden="true"><span>Question</span><span>Router</span><span>Search</span><span>Three facts</span><span>Answer</span></div>
+ <div class="transport"><button class="js-only" type="button" data-play aria-label="Pause film">Pause</button>
+ <div class="scrub js-only"><label for="film-time">Film position</label><output for="film-time">{film.chapters[0].label}</output><input type="range" id="film-time" min="0" max={film.duration} step=".01" value="0" aria-valuetext={'0 seconds, '+film.chapters[0].label}/><div class="marks" aria-hidden="true">{film.chapters.map(c=><span data-time={c.start}></span>)}</div></div>
+ <a href="#story">Skip to the story</a><details class="transcript"><summary>Read the film</summary><div class="reading" tabindex="0" role="region" aria-label="Film transcript">
+ <noscript><nav aria-label="Film question transcripts"><ul>{data.questions.map(q=><li><a href={'#transcript-'+q.id} lang={q.group==='nepali'?'ne':'en'}>{q.question}</a></li>)}</ul></nav></noscript>
+ <button type="button" id="listen-film" hidden>Read the three passages aloud</button>
+ {film.chapters.map(c=><section><h2>{c.label}</h2><p>{c.detail}</p></section>)}
+ <p>I stretch terrain heights by {relief.height_exaggeration} times. The gold threads tie lifted passages to their recorded places or to the topic register when they have no single location. Principal component analysis compresses the coordinates into a view that loses distances. The labels give one minus cosine similarity in the original space.</p>
+ {data.questions.map(q=><div data-transcript={q.id} id={'transcript-'+q.id}><h3 lang={q.group==='nepali'?'ne':'en'}>{q.question}</h3><ol>{q.hits.map(h=>{const f=data.facts.find(f=>f.id===h.id)!;return <li><span data-passage>{f.answer}</span> · {f.place?.name ?? `Topic register, fact ${f.id}`} · <a href={f.sources[0].url}>{f.sources[0].publisher}</a> · Cosine distance {h.distance.toFixed(3)} · Similarity {h.score.toFixed(3)}</li>})}</ol></div>)}</div></details></div>
+</div></section>
+<script>import '../scripts/film';</script>

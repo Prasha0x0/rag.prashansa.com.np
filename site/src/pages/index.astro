@@ -1,0 +1,32 @@
+---
+import review from "../data/source_review.json";
+import Base from '../layouts/Base.astro';
+import SearchRoute from '../components/SearchRoute.astro';
+import {separation} from '../scene/separation';
+import Film from '../components/Film.astro';
+import Profile from '../components/Profile.astro';
+import Bench from '../components/Bench.astro';
+import Sources from '../components/Sources.astro';
+import facts from '../data/facts.json';
+import audit from '../data/facts_audit.json';
+import changes from '../data/corrections.json';
+import lab from '../data/lab.json';
+import film from '../data/film.json';
+import report from '../data/retrieval.json';
+const byId=(id:number)=>facts.find(f=>f.id===id)!;
+const q=lab.questions.find(q=>q.split==='test' && q.group==='nepali' && q.hits[0].id===q.fact_ids[0] && !q.fact_ids.some(id=>id===q.bm25_hits[0].id))!;
+const lake=lab.questions.find(q=>q.id==='no_answer-006')!;
+const small=report.methods.small;
+---
+<Base><Film/><div id="story" class="paper-ground">
+<section class="spread"><p class="kicker">Language / retrieval</p><h2>Words are not enough</h2><p class="intro">A question in Nepali can find a passage written in English. Watch what changes when I give the same words to two searches.</p>
+<blockquote lang="ne">{q.question}</blockquote><div class="pair">
+{[[q.bm25_hits[0].id,'BM25 · word search'],[q.hits[0].id,'Small E5 · meaning']].map(([id,name])=><div><p class="kicker">{name}</p><h3>{byId(Number(id)).question}</h3><p>{byId(Number(id)).answer}</p><Sources sources={byId(Number(id)).sources}/></div>)}</div><p>BM25 ranks shared words. E5 puts both languages into the same set of coordinates. Here only the second search returns a labelled answer first.</p></section>
+<Profile part={0} parts={4}/>
+<section class="spread" id="source-review"><p class="kicker">Field notes / source audit</p><h2>{facts.length} records reviewed</h2><div class="counts">{Object.entries(audit.counts).map(([key,n])=><div><strong>{n}</strong><span>{key}</span></div>)}</div>
+<p>The first review covered dated web sources for all {review.first_pass.records} records, divided among {review.first_pass.writers} writers. An independent reviewer reopened sources for {review.independent_review.records} records: every correction and removal, plus {audit.checked_ids.confirmed.length} confirmed entries drawn with seed {audit.confirmed_sample_seed}. No historian or official reviewed the audit.</p>
+{[3,8,43].map(id=>{const c=changes.find(c=>c.id===id)!;return <article class="change"><h3>{byId(id).question}</h3><div class="pair"><div><small>Before · unchecked wording</small><p>{c.before}</p></div><div><small>After · sourced wording</small><p>{c.after}</p></div></div><Sources sources={c.sources}/></article>})}<a href="/facts/">Read the fact register</a></section>
+<Profile part={1} parts={4}/><section class="ink-band"><div class="spread"><p class="kicker">A boundary of the collection</p><h2>When the answer is not there</h2><blockquote>{lake.question}</blockquote><p>The audit removed the highest-lake claim. Yet the search accepts this question with a score of <strong>{lake.hits[0].score.toFixed(3)}</strong>. Its nearest passage answers a different question, “{byId(lake.hits[0].id).question}”</p><p>I set the cutoff at {small.threshold.toFixed(3)} using the development questions. On the test set it refused {small.correct_refusals} of {small.groups.no_answer.n} unanswered questions and turned away {small.mistaken_refusals} answerable ones. A high similarity score can still be a wrong answer.</p><a href="/lab/lake/">Try the lake question</a></div></section>
+<Profile part={2} parts={4}/><section class="spread"><p class="kicker">The held-out test</p><h2>How well does it find things?</h2><Bench/><p>I wrote these questions for the project. The groups cover different facts. No native speaker outside the project reviewed the Nepali. The small romanised sample makes its interval especially wide.</p><a href="/paper/">Read the methods and results</a></section>
+<Profile part={3} parts={4}/><section class="atlas"><img src={'/film-stills/'+film.questions[0].id+'/desktop-3.jpg'} loading="lazy" width="1200" height="675" alt="Three lifted lamps over Nepal trace their nearest passages back to the relief."/><div class="atlas-copy"><p class="kicker">From a question to a source</p><h2>The route through meaning</h2><p>Each passage has {lab.vectors[0].length} coordinates. I use principal component analysis to find three axes that capture the most variation. Reducing the space loses distances. The labels come from the full vectors.</p><p>{separation(film.questions[0].hits.map(h=>film.facts.find(f=>f.id===h.id)!))}</p></div><SearchRoute/></section>
+<section class="spread"><p class="kicker">The browser lab</p><h2>Where does your question land?</h2><p>Start with a Nepali question. Follow the winning light home, then ask what the other lights have in common.</p><a class="action" href="/lab/">Open the lab →</a></section></div></Base>

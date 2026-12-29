@@ -1,0 +1,5 @@
+---
+interface Props {sources:{url:string,title:string,publisher:string,checked?:string}[]}
+const {sources}=Astro.props;
+---
+<span class="sources">{sources.map((s,i)=><>{i>0 && ' · '}<a href={s.url} title={s.title}>{s.publisher}</a></>)}</span>
