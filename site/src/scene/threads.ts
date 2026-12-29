@@ -10,6 +10,7 @@ export function makeThread(rank: number, viewport: THREE.Vector2, groundTether =
     viewport: { value: viewport },
     reach: { value: 0 },
     density: { value: 1 },
+    opacity: { value: 1 },
     rank: { value: rank },
   };
   const material = new THREE.ShaderMaterial({
@@ -39,8 +40,8 @@ export function makeThread(rank: number, viewport: THREE.Vector2, groundTether =
         p.xy+=perp*width*side*density/viewport*p.w;
         gl_Position=p;
       }`,
-    fragmentShader: `varying float side,t;uniform float reach,rank;
-      void main(){float alpha=(1.-smoothstep(.38,1.,abs(side)))*smoothstep(0.,.2,reach);
+    fragmentShader: `varying float side,t;uniform float reach,rank,opacity;
+      void main(){float alpha=(1.-smoothstep(.38,1.,abs(side)))*smoothstep(0.,.2,reach)*opacity;
         #ifdef GROUND_TETHER
         gl_FragColor=vec4(mix(vec3(.89,.54,.22),vec3(1.,.89,.64),t),alpha*(.65+.35*t));
         #else

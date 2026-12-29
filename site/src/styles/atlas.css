@@ -111,3 +111,16 @@ html:not(.js) :is(.lift-control,.field .views,.type-question){display:none}
   .register tbody :is(th, td) { padding: .3rem 0; border: 0; }
   .register tbody td:last-child small { margin-top: .28rem; }
 }
+
+.prepared-questions h2 {font-size:1.3rem;margin:1.25rem 0 .5rem}
+.example-buttons {display:flex;flex-wrap:wrap;gap:.4rem}
+.example-buttons button {
+  min-height:44px;padding:.45em .7em;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);font:600 .87rem var(--font);
+}
+.example-buttons button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.prepared-browser summary {min-height:44px;padding:.65em 0;font-weight:650;cursor:pointer}
+.prepared-filters {display:flex;flex-wrap:wrap;gap:.75rem}
+.prepared-filters > div:first-child {flex:1 0 min(100%,19rem)}
+.prepared-filters > div:last-child {flex:1 0 min(100%,10rem)}
+#prepared-count:not(:empty) {margin:.55rem 0;font-size:.85rem;color:var(--muted)}

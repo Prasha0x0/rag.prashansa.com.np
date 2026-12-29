@@ -1,6 +1,6 @@
 export const DURATION = 25;
 export const chapters = [
-  { start: 0, still: 1.7, name: "Across the relief" },
+  { start: 0, still: 0, name: "Across the relief" },
   { start: 5, still: 6.4, name: "A question arrives" },
   { start: 9, still: 13.4, name: "Three nearest facts" },
   { start: 16, still: 19.3, name: "Back to the source" },
@@ -19,6 +19,7 @@ export function frameAt(seconds: number) {
   const returnFlight = ease(t, 16, 18.2);
   const valley = returnFlight * (1 - ease(t, 21, 24.8));
   return {
+    preview: 1 - ease(t, 6.1, 8.2) + ease(t, 23.4, 25),
     chapter: chapters.reduce((n, c, i) => (t >= c.start ? i : n), 0),
     opening,
     valley,

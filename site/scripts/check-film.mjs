@@ -13,6 +13,10 @@ await withBrowser(async (origin, browser) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(origin + "/?film=0");
   await page.waitForFunction(() => window.__film);
+  const opening = page.locator(".film-ask:visible");
+  assert.equal(await opening.locator("[lang=ne]").textContent(), film.questions[0].question);
+  assert.equal(await opening.locator(".question-gloss").textContent(), "How high is Thorong La pass?");
+  assert.ok(await page.getByRole("combobox", { name: "Film question" }).isVisible());
   for (const viewport of [
     { width: 320, height: 568 },
     { width: 390, height: 844 },

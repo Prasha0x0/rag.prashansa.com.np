@@ -38,13 +38,16 @@
   text-transform: uppercase;
   margin-top: 1.2em;
 }
-#film .film-cue h2 {
-  font: 450 clamp(20px, 2vw, 32px)/1.12 var(--display);
-  margin: 0 0 0.45em;
+#film .film-ask p {
+  margin:.4em 0 0;
+  max-width:25ch;
+  font:450 clamp(1.25rem,2.25vw,2.2rem)/1.24 var(--display);
+  text-shadow:0 0 .35em #101726;
 }
-#film .film-cue p {
-  font-size: 0.93rem;
-  color: #f1e6d7;
+#film .film-ask p[lang=ne] {font-family:Tiro,"Tiro Devanagari Hindi",serif}
+#film .film-ask .question-gloss {
+  color:#fff2d6;
+  font:600 clamp(.9rem,1.25vw,1.13rem)/1.4 var(--font);
 }
 @media (max-aspect-ratio: 8/9) {
   #film .film-screen::before {
@@ -71,20 +74,9 @@
     font-size: 0.65rem;
     margin: 0 0 0.42em;
   }
-  #film .film-cue {
-    display: block;
-  }
-  #film .film-cue[hidden] {
-    display: none;
-  }
-  #film .film-cue h2 {
-    font-size: 1.04rem;
-    margin: 0;
-  }
-  #film .take,
-  #film .film-cue p {
-    display: none;
-  }
+  #film .film-ask p {font-size:clamp(1.14rem,4.6vw,1.65rem);max-width:32ch}
+  #film .film-ask .question-gloss {font-size:.88rem}
+  #film .take {display:none}
   #film .film-copy select {
     max-width: 100%;
     font-size: 0.82rem;
@@ -113,8 +105,7 @@ html:not(.js) #film :is(.take,#take,[data-play],.scrub){display:none}
 
 /* The chapter photographs already carry the live scene's contrast shading. */
 #film:not([data-tier="scene"]) .film-screen::before{display:none}
-#film-title{position:relative;isolation:isolate}
-#film-title::before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:-.18em -.13em;background:radial-gradient(ellipse at center,#10172692 15%,#10172678 57%,transparent 83%)}
+#film-title { text-shadow: 0 0 .18em #101726bf; }
 
 /* Leave the central field clear as the camera climbs. */
 #film[data-chapter]:not([data-chapter="0"]) .film-copy {
@@ -123,7 +114,7 @@ html:not(.js) #film :is(.take,#take,[data-play],.scrub){display:none}
   margin-block:0;
 }
 #film[data-chapter]:not([data-chapter="0"]) .film-copy h1 {font-size:1.6rem}
-#film[data-chapter]:not([data-chapter="0"]) .film-copy :is(.kicker,.take,.film-cue) {display:none}
+#film[data-chapter]:not([data-chapter="0"]) .film-copy :is(.kicker,.take,.film-ask) {display:none}
 #film[data-chapter]:not([data-chapter="0"]) .film-copy select {
   font-size:.82rem;
   background:#152033ed;

@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {withBrowser} from './preview.mjs';
+const miss=JSON.parse(await readFile('src/data/typed_miss.json'));
 const lab=JSON.parse(await readFile('src/data/lab.json'));
 const spec=JSON.parse(await readFile('src/data/encoder.json'));
 await withBrowser(async(origin,browser)=>{
  const page=await browser.newPage({reducedMotion:'reduce'});
  const requests=[],errors=[];
- page.on('request',r=>requests.push(r.url()));
+ page.on('request',r=>{
+   requests.push(r.url());
+   assert.equal(r.postData(), null, 'Search must not send a request body');
+ });
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.error('Policy violation '+e.violatedDirective+' '+e.blockedURI)));
  page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('[W:onnxruntime:Default, cpuid_info.cc:91 LogEarlyWarning] Unknown CPU vendor'))errors.push(m.text())});
@@ -18,7 +22,27 @@ await withBrowser(async(origin,browser)=>{
    assert.ok(!r.headers()['content-security-policy']?.includes('wasm-unsafe-eval'));
  }
  await page.waitForFunction(()=>document.querySelector('#prepared').onchange);
- assert.equal(await page.locator('#prepared option').count(),lab.questions.length);
+ await page.locator('#lift').focus();
+ await page.locator('#lift').evaluate((el) => el.addEventListener('input', () => {
+   el.dataset.keyboardValue = el.getAttribute('aria-valuetext');
+ }, { once:true }));
+ await page.keyboard.press('Home');
+ assert.equal(await page.locator('#lift').getAttribute('data-keyboard-value'),'At their places');
+ await page.locator('.prepared-browser summary').click();
+ assert.equal(await page.locator('#prepared optgroup option').count(),lab.questions.length);
+ await page.selectOption('#prepared-language','nepali');
+ assert.equal(await page.locator('#prepared optgroup option').count(),60);
+ await page.fill('#prepared-search','थोराङ');
+ assert.ok(await page.locator('#prepared optgroup option[value=nepali-028]').count());
+ await page.fill('#prepared-search','no question matches this intentionally');
+ assert.equal(await page.locator('#prepared').isDisabled(),true);
+ assert.equal(await page.locator('#prepared-count').textContent(),'No prepared questions match.');
+ const ceremonial = lab.questions.find(q => q.id === 'reworded-052');
+ await page.getByRole('button',{name:'Ceremonial leadership'}).click();
+ assert.equal(await page.locator('#prepared optgroup option').count(),lab.questions.length);
+ assert.equal(new URL(page.url()).searchParams.get('q'),ceremonial.id);
+ assert.match(await page.locator('#decision').textContent(),/^The top match fell below the cutoff.*0\.794989.*0\.800048/);
+ assert.match(await page.locator('#ranked li').first().innerText(),/president/i);
  const lake=lab.questions.find(q=>q.id==='no_answer-006');
  await page.selectOption('#prepared',lake.id);
  await page.getByText(/False acceptance\./).waitFor();
@@ -27,6 +51,7 @@ await withBrowser(async(origin,browser)=>{
  assert.match(lakeRes.headers()['content-security-policy'], /'wasm-unsafe-eval'/);
  await page.getByText(/False acceptance\./).waitFor();
  await page.locator('#lab-stage > svg').waitFor();
+ await page.locator('.prepared-browser summary').click();
  const quake=lab.questions.find(q=>q.fact_ids.includes(43));
  await page.selectOption('#prepared',quake.id);
  assert.equal(new URL(page.url()).searchParams.get('q'),quake.id);
@@ -36,13 +61,15 @@ await withBrowser(async(origin,browser)=>{
  await page.waitForFunction((name)=>document.querySelector('#asked').textContent===name,quake.question);
  await page.reload();
  await page.waitForFunction((name)=>document.querySelector('#asked').textContent===name,quake.question);
+ if (!(await page.locator('.prepared-browser').evaluate(el=>el.open)))
+   await page.locator('.prepared-browser summary').click();
  const borderline=lab.questions.find(q=>q.hits[0].score===lab.threshold&&q.fact_ids.length);
  await page.selectOption('#prepared',borderline.id);
  const cutoff=lab.threshold.toFixed(6);
  assert.equal(await page.locator('#decision').textContent(),`Meets the cutoff. Closest score ${cutoff} · Cutoff ${cutoff}.`);
  const refused=lab.questions.find(q=>q.group==='no_answer'&&q.route==='out_of_scope');
  await page.selectOption('#prepared',refused.id);
- await page.getByText(/I have no fact about this/).waitFor();
+ await page.getByText(/I found no fact that is close enough/).waitFor();
  const nepali=lab.questions.find(q=>q.id==='nepali-009');
  await page.selectOption('#prepared',nepali.id);
  await page.locator('#space').click();
@@ -70,7 +97,7 @@ await withBrowser(async(origin,browser)=>{
  assert.equal(await page.locator('#free').getAttribute('aria-invalid'),'true');
  await page.fill('#free',nepali.question);
  await page.getByRole('button',{name:'Find facts'}).click();
- await page.waitForFunction(()=>document.querySelector('#prepared').selectedIndex===-1);
+ await page.waitForFunction(()=>document.querySelector('#prepared').value==='');
  assert.equal(new URL(page.url()).search, '');
  assert.match(await page.locator('#ranked li').first().textContent(),new RegExp(nepali.hits[0].score.toFixed(3)));
  const winner=lab.facts.find(f=>f.id===nepali.hits[0].id);
@@ -91,6 +118,31 @@ await withBrowser(async(origin,browser)=>{
  assert.match(await page.locator('#ranked li').first().innerText(), /Kathmandu/);
  assert.equal(await page.locator('#lift').getAttribute('aria-valuetext'), 'Together by meaning');
  assert.equal(await page.locator('#search-status').textContent(), 'Search complete.');
+ const typedResults = await page.locator('#ranked li').allTextContents();
+ await page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'facts'}).click();
+ await page.goBack({waitUntil:'commit'});
+ await page.waitForFunction(() => document.querySelector('#prepared').onchange);
+ await page.getByRole('heading',{name:capital,exact:true}).waitFor();
+ assert.deepEqual(await page.locator('#ranked li').allTextContents(), typedResults);
+ assert.equal(new URL(page.url()).search, '');
+ assert.equal(await page.locator('#free').inputValue(), '');
+ assert.equal(await page.locator('#ask-form').isHidden(), true);
+ assert.ok(requests.every(url=>!decodeURIComponent(url).includes(capital)));
+ await page.locator('.type-question summary').click();
+ await page.locator('#load').click();
+ await page.locator('#free').waitFor({timeout:180000});
+ await page.fill('#free', miss.question);
+ await page.getByRole('button',{name:'Find facts'}).click();
+ await page.getByRole('heading',{name:miss.question,exact:true}).waitFor();
+ const decision = await page.locator('#decision').textContent();
+ assert.match(decision, /^The top match fell below the cutoff[.] I found no fact that is close enough[.]/);
+ const scores = decision.match(/Closest score ([\d.]+) · Cutoff ([\d.]+)[.]$/);
+ assert.ok(scores);
+ assert.ok(Math.abs(Number(scores[1]) - miss.best_score) < 1e-5, decision);
+ assert.equal(Number(scores[2]), miss.cutoff);
+ const top = miss.nearest.map(({id, score}) =>
+   score.toFixed(3) + ' · ' + lab.facts.find(f => f.id === id).question);
+ assert.deepEqual(await page.locator('#ranked li > b').allTextContents(), top);
  const cases=lab.facts.slice(0,5).map((f,i)=>({role:'passage',text:f.question+' '+f.answer,vector:lab.vectors[i]}));
  for(const group of ['nepali','reworded','romanised','no_answer','nepali']){
    const q=lab.questions.find(q=>q.group===group&&!cases.some(c=>c.text===q.question));
@@ -105,5 +157,5 @@ await withBrowser(async(origin,browser)=>{
  assert.ok(cosines.every(v=>v>.999),String(cosines));
  assert.deepEqual(errors,[]);
  assert.ok(requests.every(url=>new URL(url).origin===origin));
- console.log('Checked prepared retrieval, refusal, typed Nepali, cancellation, local cache, CSP and ten vectors. Minimum cosine',Math.min(...cosines));
-}, [], { ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+ console.log('Checked 260 prepared questions, filtering, immediate keyboard value, refusal, typed Nepali, Back without BFCache, local cache, CSP and ten vectors. Minimum cosine',Math.min(...cosines));
+});

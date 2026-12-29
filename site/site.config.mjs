@@ -2,8 +2,8 @@ import { chapters, DURATION } from './src/scene/timeline.ts';
 const domain='rag.prashansa.com.np';
 const repo='https://github.com/Prasha0x0/'+domain;
 const details=[
- ['relief','A country lit by facts','Each lamp marks a passage. I put it at its sourced location, or in the front row when it has no single place.'],
- ['question','Ask across languages.','A question becomes a point. Its words can differ from those in the English record.'],
+ ['relief','A question above the relief','The red light is the question. A gold thread leads to where the closest passage belongs. Other lamps mark passages at their places or in the topic register.'],
+ ['question','From place to meaning','The question moves away from the relief. Its words can differ from those in the English passages.'],
  ['meaning','Near in meaning. Far across Nepal.','Three passages rise around the red question. Follow each thread to the relief or the topic register.'],
  ['source','Follow the closest light.','The winning fact returns to its place and opens with a source.'],
  ['return','Back across Nepal','The other lamps settle. Try the question in the lab and move between place and meaning yourself.']
@@ -17,6 +17,6 @@ export default {
  accent:{light:'#854021',dark:'#ffcc87'},classes:['#ffcd84','#cd5852'],
  fonts:{display:'Newsreader, Georgia, serif',body:'Manrope, system-ui, sans-serif'},
  pages:{story:true,lab:true,facts:true,paper:true,about:true},
- film:{duration:DURATION,chapters:chapters.map((c,i)=>({id:details[i][0],start:c.start,label:c.name,title:details[i][1],detail:details[i][2],reading:''})),poster:{wide:13.4,tall:13.4,og:13.4,card:13.4},loop:{start:13.4,peak:19.3,length:7}}
+ film:{questionLabels:{'nepali-028':'Thorong La · Nepali','reworded-043':'Gorkha earthquake · English','reworded-015':'Karnali River · English'},questionGlosses:{'nepali-028':'How high is Thorong La pass?'},duration:DURATION,chapters:chapters.map((c,i)=>({id:details[i][0],start:c.start,label:c.name,title:details[i][1],detail:details[i][2],reading:''})),poster:{wide:13.4,tall:13.4,og:13.4,card:13.4},loop:{start:13.4,peak:19.3,length:7}}
 };
 export const routes=['/','/lab/','/facts/','/paper/','/about/'];

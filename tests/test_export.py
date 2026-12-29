@@ -48,6 +48,8 @@ def test_release_copies_and_inputs():
         "corrections.json",
         "facts_audit.json",
         "source_review.json",
+        "typed_miss.json",
+        "source_alternates.json",
         "lab.json",
         "film.json",
         "retrieval.json",
@@ -100,8 +102,8 @@ def test_question_manifest_and_readme():
         for split, n in splits.items():
             assert n == counts[group, split]
     readme = Path("README.md").read_text()
-    assert f"wrote {report['n']} questions" in readme
-    assert f"including {sum(report['groups']['no_answer'].values())} questions" in readme
+    assert f"The benchmark uses {report['n']} questions" in readme
+    assert f"It includes {sum(report['groups']['no_answer'].values())} questions" in readme
 
 
 def test_refresh_gates_outputs_and_separates_earlier_answers(tmp_path, monkeypatch):

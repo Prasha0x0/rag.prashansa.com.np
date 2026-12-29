@@ -1,7 +1,6 @@
 {
   "date": "2026-12-29",
   "first_pass": {
-    "writers": 4,
     "records": 200,
     "batches": [
       [
@@ -21,10 +20,10 @@
         200
       ]
     ],
-    "method": "Four writers read dated web sources for their assigned records."
+    "method": "Every record was compared with dated web sources, in four batches."
   },
-  "independent_review": {
+  "second_pass": {
     "records": 125,
-    "method": "A separate reviewer checked every correction and removal and the seeded sample of confirmed records. See facts_audit.json for IDs and evidence."
+    "method": "A separate second pass opened the sources of 125 records again: all corrections, the dropped one and 40 confirmed ones. See facts_audit.json for IDs and evidence."
   }
 }

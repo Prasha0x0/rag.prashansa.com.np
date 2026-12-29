@@ -1,0 +1,6 @@
+---
+import audit from '../data/facts_audit.json';
+import review from '../data/source_review.json';
+---
+<p>Every record was compared with dated web sources, in {review.first_pass.batches.length} batches. A separate second pass opened the sources of {review.second_pass.records} records again: all corrections, the dropped one and {audit.checked_ids.confirmed.length} confirmed ones.</p>
+<p>{audit.limitations[0]}</p>

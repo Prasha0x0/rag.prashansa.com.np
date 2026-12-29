@@ -187,10 +187,14 @@ def refresh(root):
         if scope.is_file():
             review_scope = json.loads(scope.read_text())
             reviewed = {i for group in review["checked_ids"].values() for i in group}
-            if (review_scope["independent_review"]["records"] != len(reviewed)
+            if (review_scope["second_pass"]["records"] != len(reviewed)
                     or review_scope["first_pass"]["records"] != len(facts)):
                 raise ValueError("Source review scope differs from the corpus or audit")
             copyfile(scope, stage / scope.name)
+        for name in ("typed_miss.json", "source_alternates.json"):
+            supplemental = root / "results" / name
+            if supplemental.is_file():
+                copyfile(supplemental, stage / name)
         public = [{k: v for k, v in f.items() if k != "original_answer"} for f in facts]
         for f in public:
             if f["status"] == "dropped":

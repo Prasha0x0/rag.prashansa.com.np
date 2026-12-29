@@ -81,12 +81,16 @@ await withBrowser(async (origin, browser) => {
     el.value = id;
     el.dispatchEvent(new Event("change"));
   }, film.questions[0].id);
-  await frame(13.4);
   await page.evaluate(() => {
-    const artOnly = new CSSStyleSheet();
-    artOnly.replaceSync(".film-screen::before{display:none!important}");
-    document.adoptedStyleSheets = [...document.adoptedStyleSheets, artOnly];
+    const sharing = new CSSStyleSheet();
+    sharing.replaceSync(`
+      #film .film-copy {visibility:visible!important}
+      #film .film-copy :is(.take,select) {display:none!important}
+    `);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sharing];
   });
+  await frame(0);
+  await page.evaluate(() => document.fonts.ready);
   const social = await page.screenshot({ type: "png" });
   await writeFile(join(out, "positions.json"), JSON.stringify(positions));
   await writeFile(join(site, "public/og.png"), social);

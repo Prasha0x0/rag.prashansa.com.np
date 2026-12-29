@@ -14,6 +14,9 @@ const get = <T extends HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const picker = get<HTMLSelectElement>("prepared"),
   stage = get("lab-stage");
+const exampleButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
+const wording = get<HTMLInputElement>("prepared-search");
+const language = get<HTMLSelectElement>("prepared-language");
 type Prepared = {
   threshold: number;
   questions: (Query & { fact_ids: number[] })[];
@@ -51,6 +54,8 @@ function results(q: Query, knownMissing: boolean) {
   stopReading();
   viewRevision++;
   query = q;
+  for (const button of exampleButtons)
+    button.setAttribute("aria-pressed", String(button.dataset.example === q.id));
   knownUnsupported = knownMissing;
   accepted = 1 - q.hits[0].distance >= prepared.threshold;
   const place = byId.get(q.hits[0].id)!.place;
@@ -105,16 +110,23 @@ function indicate(t: number) {
         ? Math.max(0, 1 - (t - 16) / 2.2)
         : Math.min(1, (t - 9) / 3);
   lift.value = String(Math.round(100 * part));
+  describeLift(lift.valueAsNumber);
+}
+function describeLift(value: number) {
   lift.setAttribute(
     "aria-valuetext",
-    part <= 0
+    value <= 0
       ? "At their places"
-      : part >= 1
+      : value >= 100
         ? "Together by meaning"
-        : lift.value + " percent lifted",
+        : value + " percent lifted",
   );
 }
-lift.oninput = () => void view(9 + (3 * lift.valueAsNumber) / 100);
+lift.oninput = () => {
+  const value = lift.valueAsNumber;
+  describeLift(value);
+  void view(9 + (3 * value) / 100);
+};
 function staticView(t: number) {
   const ns = "http://www.w3.org/2000/svg",
     svg = document.createElementNS(ns, "svg");
@@ -273,28 +285,85 @@ function select(id: string, play: boolean) {
   results(q, !q.fact_ids.length);
   if (play) void view("follow");
 }
+const typedEntryKey = "askNepalTyped";
+function restoreTyped(): Query | undefined {
+  const stored = history.state?.[typedEntryKey] as Query | undefined;
+  if (stored?.id === "typed" && typeof stored.question === "string"
+    && stored.point?.length === 3 && stored.hits?.length === 3
+    && stored.hits.every(({ id }) => byId.has(id)))
+    return stored;
+}
 const requested = new URLSearchParams(location.search).get("q");
-select(
-  requested && prepared.questions.some((q) => q.id === requested)
-    ? requested
-    : picker.dataset.initial!,
-  Boolean(requested),
-);
-if (!requested && picker.dataset.initial !== film.questions[0].id) staticView(13.4);
-function updateAddress(id?: string) {
+const restored = !requested && restoreTyped();
+if (restored) {
+  picker.value = "";
+  results(restored, false);
+  void view("space");
+} else {
+  select(
+    requested && prepared.questions.some((q) => q.id === requested)
+      ? requested
+      : picker.dataset.initial!,
+    Boolean(requested),
+  );
+  if (!requested && picker.dataset.initial !== film.questions[0].id) staticView(13.4);
+}
+function updateAddress(id?: string, typed?: Query) {
   const url = new URL(location.href);
   url.pathname = "/lab/";
   if (id) url.searchParams.set("q", id);
   else url.searchParams.delete("q");
   url.hash = "";
-  history.replaceState(history.state, "", url);
+  // Keep free text only on this browser history entry, including Back without BFCache.
+  const state = { ...history.state };
+  if (typed) state[typedEntryKey] = typed;
+  else delete state[typedEntryKey];
+  history.replaceState(state, "", url);
 }
-picker.onchange = () => {
+function choosePrepared(id: string) {
+  if (!id) return;
   searchRevision++;
   searchStatus.textContent = "";
-  updateAddress(picker.value);
-  select(picker.value, true);
-};
+  updateAddress(id);
+  select(id, true);
+}
+picker.onchange = () => choosePrepared(picker.value);
+
+const groups = [...picker.querySelectorAll("optgroup")].map((group) => ({
+  label: group.label,
+  id: group.dataset.group,
+  options: [...group.querySelectorAll("option")],
+}));
+const placeholder = picker.querySelector<HTMLOptionElement>('option[value=""]')!;
+function filterPrepared() {
+  const search = wording.value.normalize("NFC").trim().toLowerCase().split(/\s+/);
+  const matches = groups.flatMap(({ label, id, options }) => {
+    if (language.value && language.value !== id) return [];
+    const found = options.filter((option) => {
+      const words = (label + " " + option.textContent).normalize("NFC").toLowerCase();
+      return search.every((term) => words.includes(term));
+    });
+    if (!found.length) return [];
+    const group = document.createElement("optgroup");
+    group.label = label;
+    group.append(...found);
+    return [group];
+  });
+  picker.replaceChildren(placeholder, ...matches);
+  picker.value = [...picker.options].some((option) => option.value === query.id) ? query.id : "";
+  const count = picker.options.length - 1;
+  picker.disabled = count === 0;
+  get("prepared-count").textContent = count === 0 ? "No prepared questions match."
+    : count === 1 ? "1 matching question." : count + " matching questions.";
+}
+wording.oninput = language.onchange = filterPrepared;
+for (const button of exampleButtons)
+  button.onclick = () => {
+    wording.value = language.value = "";
+    filterPrepared();
+    choosePrepared(button.dataset.example!);
+  };
+
 for (const [id, kind] of [
   ["follow", "follow"],
   ["space", "space"],
@@ -381,18 +450,16 @@ get<HTMLFormElement>("ask-form").onsubmit = async (e) => {
       .map((v, i) => ({ id: index.facts[i].id, distance: 1 - dot(v, vector) }))
       .sort((a, b) => a.distance - b.distance || a.id - b.id)
       .slice(0, 3);
-    updateAddress();
-    picker.selectedIndex = -1;
-    results(
-      {
-        id: "typed",
-        question: text,
-        group: /[\u0900-\u097f]/.test(text) ? "nepali" : "typed",
-        point,
-        hits,
-      },
-      false,
-    );
+    const typed = {
+      id: "typed",
+      question: text,
+      group: /[\u0900-\u097f]/.test(text) ? "nepali" : "typed",
+      point,
+      hits,
+    };
+    updateAddress(undefined, typed);
+    picker.value = "";
+    results(typed, false);
     searchStatus.textContent = "Search complete.";
     const rendering = view(viewChanged ? currentView : "follow");
     const renderedView = viewRevision;
@@ -415,5 +482,6 @@ window.addEventListener("pagehide", () => {
   loading?.abort();
 });
 
-for (const id of ["prepared", "follow", "space", "land", "lift", "load"])
+for (const id of ["prepared", "prepared-search", "prepared-language", "follow", "space", "land", "lift", "load"])
   get<HTMLButtonElement>(id).disabled = false;
+for (const button of exampleButtons) button.disabled = false;

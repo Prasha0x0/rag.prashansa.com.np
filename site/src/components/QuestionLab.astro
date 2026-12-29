@@ -1,18 +1,64 @@
 ---
 import { decisionText } from '../scripts/lab-decision';
+import miss from '../data/typed_miss.json';
 import profile from '../data/relief_profile.json';import Base from '../layouts/Base.astro';import Sources from '../components/Sources.astro';import lab from '../data/lab.json';import film from '../data/film.json';import spec from '../data/encoder.json';
+const missedTopics = miss.nearest.map(({id}) => lab.facts.find(f => f.id === id)!.question);
 interface Props { preparedId?: string }
 const { preparedId } = Astro.props;
 const q = lab.questions.find(row => row.id === (preparedId ?? film.questions[0].id))!;
+const languageGroups = {
+  nepali: 'Nepali',
+  reworded: 'English',
+  romanised: 'Romanised Nepali',
+  no_answer: 'Outside the collection',
+};
+const examples = [
+  ['nepali-028', 'Thorong La in Nepali'],
+  ['reworded-052', 'Ceremonial leadership'],
+  ['romanised-001', 'Lumbini airport in romanised Nepali'],
+  ['no_answer-006', 'Highest lake'],
+];
 const hasPoster = film.questions.some(row => row.id === q.id);
 const modelMiB=(spec.model_bytes/2**20).toFixed(1), runtimeMiB=(spec.runtime_assets.reduce((n,a)=>n+a.bytes,0)/2**20).toFixed(1);
 ---
 <Base title="Question lab"><article class="spread lab"><p class="kicker">The question lab</p><h1>Ask</h1><p class="intro">Follow a question from its words to its neighbours, then back to the land.</p><p>This page finds facts. It does not write text, and your question stays in your browser.</p>
-<label class="js-only" for="prepared">Choose a prepared question</label><select class="js-only" disabled id="prepared" data-initial={q.id}>{Object.entries({nepali:'Nepali',reworded:'English',romanised:'Romanised Nepali',no_answer:'Outside the collection'}).map(([group,label])=><optgroup label={label}>{lab.questions.filter(q=>q.group===group).map(row=><option value={row.id} lang={group==='nepali'?'ne':'en'} selected={row.id===q.id}>{row.question}</option>)}</optgroup>)}</select>
-<details class="type-question"><summary>Ask in your own words</summary><div class="model-box"><p>The prepared questions use stored vectors. For a new question, download the quantised model and tokenizer ({modelMiB} MiB) and its runtime ({runtimeMiB} MiB plus the tokenizer code). Your browser checks the model files and keeps a local copy when storage is available.</p><button disabled id="load">Load the small model ({modelMiB} MiB)</button> <button id="cancel" hidden>Cancel download</button><progress id="progress" aria-label="Model download progress" max={spec.model_bytes} value="0" hidden></progress><p role="status" id="model-status"></p>
-<form id="ask-form" hidden><label for="free">Your question</label><input type="text" required id="free" maxlength="3000" aria-describedby="question-error"/><button>Find facts</button><p id="question-error" role="alert"></p><p id="search-status" role="status"></p></form></div></details>
+<section class="js-only prepared-questions" aria-labelledby="examples-title">
+  <h2 id="examples-title">Try an example</h2>
+  <div class="example-buttons">
+    {examples.map(([id, label]) => <button type="button" disabled data-example={id}>{label}</button>)}
+  </div>
+  <details class="prepared-browser">
+    <summary>Browse or search {lab.questions.length} prepared questions</summary>
+    <div class="prepared-filters">
+      <div><label for="prepared-search">Search question wording</label><input id="prepared-search" type="search" disabled/></div>
+      <div><label for="prepared-language">Question group</label><select id="prepared-language" disabled>
+        <option value="">All groups</option>
+        {Object.entries(languageGroups).map(([group, label]) => <option value={group}>{label}</option>)}
+      </select></div>
+    </div>
+    <p id="prepared-count" role="status"></p>
+    <label for="prepared">Choose a prepared question</label>
+    <select disabled id="prepared" data-initial={q.id}>
+      <option value="" disabled>Choose a question</option>
+      {Object.entries(languageGroups).map(([group,label]) => <optgroup label={label} data-group={group}>
+        {lab.questions.filter(row => row.group === group).map(row =>
+          <option value={row.id} lang={group === 'nepali' ? 'ne' : 'en'} selected={row.id===q.id}>{row.question}</option>
+        )}
+      </optgroup>)}
+    </select>
+  </details>
+</section>
+<details class="type-question"><summary>Ask in your own words</summary><div class="model-box"><p>The prepared questions use stored vectors. For a new question, download the quantised model and tokenizer ({modelMiB} MiB) and its runtime ({runtimeMiB} MiB plus the tokenizer code). Your browser checks the model files and keeps a local copy when storage is available. Use Back to return to your last typed result in this tab.</p><button disabled id="load">Load the small model ({modelMiB} MiB)</button> <button id="cancel" hidden>Cancel download</button><progress id="progress" aria-label="Model download progress" max={spec.model_bytes} value="0" hidden></progress><p role="status" id="model-status"></p>
+<form id="ask-form" autocomplete="off" hidden><label for="free">Your question</label><input type="text" required id="free" maxlength="3000" aria-describedby="question-error"/><button>Find facts</button><p id="question-error" role="alert"></p><p id="search-status" role="status"></p></form></div></details>
 <div class="labplate"><div class:list={["field", {"js-only": !hasPoster}]}><div id="lab-stage">{hasPoster && <picture id="lab-poster"><source media="(max-width:640px) and (prefers-color-scheme:light)" srcset={'/film-stills/'+q.id+'/phone-day-3.jpg'}/><source media="(max-width:640px)" srcset={'/film-stills/'+q.id+'/phone-3.jpg'}/><source media="(prefers-color-scheme:light)" srcset={'/film-stills/'+q.id+'/desktop-day-3.jpg'}/><img width="1200" height="675" fetchpriority="high" src={'/film-stills/'+q.id+'/desktop-3.jpg'} alt="The opening question and its nearest facts in the space of meaning, tethered to the relief."/></picture>}</div><label class="lift-control" for="lift">Move the lamps from place to meaning</label><input class="lift-control" type="range" min="0" max="100" disabled id="lift" value="100" aria-valuetext="Together by meaning"/>
-<div class="views"><button disabled id="follow">Follow the light</button><button disabled id="land">Place</button><button disabled id="space">Meaning</button></div><p id="position"></p><p id="separation"></p><p class="stage-method">I stretch the terrain heights by {profile.height_exaggeration} times. The threads stay tied to place. The lifted positions use principal component analysis, which loses distances. Scores beside the passages use the full vectors.</p></div>
+<div class="views"><button disabled id="follow">Follow the light</button><button disabled id="land">Place</button><button disabled id="space">Meaning</button></div><p id="position"></p><p id="separation"></p><p class="stage-method">I stretch the terrain heights by {profile.height_exaggeration} times. The threads stay tied to place. The lifted positions use principal component analysis, which loses distances. The lab scores compare the full vectors before projection.</p></div>
 <div class="matches"><p class="kicker">Nearest passages</p><h2 id="asked" lang={q.group === "nepali" ? "ne" : "en"}>{q.question}</h2><p id="decision" role="status">{decisionText(q.hits[0].score, lab.threshold, !q.fact_ids.length)}</p><button type="button" id="listen" hidden>Read the closest passage aloud</button><ol id="ranked">{q.hits.map(h=>{const f=lab.facts.find(f=>f.id===h.id)!;return <li><b>{h.score.toFixed(3)} · {f.question}</b><p>{f.answer}</p><Sources sources={f.sources}/> · {f.sources[0].checked}</li>})}</ol></div></div>
+<section class="typed-miss" aria-labelledby="typed-miss-title">
+  <h2 id="typed-miss-title">A typed question the search missed</h2>
+  <p><span lang="ne">{miss.question}</span> ({miss.translation}) was tried in the live lab on <time datetime={miss.observed}>{miss.observed}</time>, outside the benchmark. The closest passage scored {miss.best_score.toFixed(6)}, below the cutoff of {miss.cutoff.toFixed(6)}.</p>
+  <p>These were the nearest passages.</p>
+  <ol>{missedTopics.map(topic => <li>{topic}</li>)}</ol>
+  <p>The register has a passage about <a href={'/facts/#fact-'+miss.relevant_fact_id}>rhinos in Chitwan National Park</a>. It did not reach the top three.</p>
+</section>
 <noscript><p>The question above is available without scripts. <a href="/facts/">Read the full register.</a></p></noscript>
 </article></Base><script>import '../scripts/lab';</script>

@@ -2,7 +2,7 @@
 
 # Ask Nepal
 
-I wrote 260 questions to test whether a search can find an answer about Nepal, including 60 questions the collection cannot answer. An answer can be wrong even when the nearest passage sounds relevant. The question counts and split are in [the benchmark manifest](results/question_set.json).
+The benchmark uses 260 questions to test whether search can find an answer about Nepal. It includes 60 questions the collection cannot answer. An answer can be wrong even when the nearest passage sounds relevant. The question counts and split are in [the benchmark manifest](results/question_set.json).
 
 <!-- retrieval-start -->
 On 60 held-out English paraphrases, the small model ranked an accepted fact first 85% of the time (95% bootstrap interval 75% to 93%). It refused 17 of 30 unanswered questions and refused 12 answerable questions across all languages. [Measured results](results/retrieval.json)
@@ -18,7 +18,7 @@ cd rag.prashansa.com.np
 uv run --locked ask-nepal "Which city is the capital of Nepal?"
 ```
 
-The command prints three passages, their cosine scores and source links. A cosine score compares the direction of two vectors. Below the development threshold the router reports that it has no fact about the question.
+The command prints three passages, their cosine scores and source links. A cosine score compares the direction of two vectors. Below the cutoff chosen on the development set, the router says “I found no fact that is close enough.”
 
 For a generated answer, set `GEMINI_API_KEY` and add `--answer`. The graph checks the retrieval score before using Gemini. Set `AGENT_MODEL` to change the model. The default is `gemini-3.5-flash-lite`. [Google model catalogue](https://ai.google.dev/gemini-api/docs/models)
 
@@ -44,6 +44,6 @@ The browser parity check runs five passages and five questions through WebAssemb
 
 ## Limits and reuse
 
-I wrote these questions for this project. They do not represent questions from visitors. No native speaker outside the project reviewed the Nepali. The language groups ask about different facts. Differences in scores can reflect the topics and question types as well as the language or script. A change to a fact can change which questions it answers. A source date matters when reading a result about population, public offices or travel rules.
+The questions were written for this project. They do not represent questions from visitors. No historian, official or native speaker of Nepali has reviewed the facts or the questions yet. The language groups ask about different facts. Differences in scores can reflect the topics and question types as well as the language or script. A change to a fact can change which questions it answers. A source date matters when reading a result about population, public offices or travel rules.
 
 [Explore the notebook in Colab](https://colab.research.google.com/github/Prasha0x0/rag.prashansa.com.np/blob/main/notebooks/rag.ipynb) · [Data notes](data/README.md) · [MIT licence](LICENSE) · [Citation](CITATION.cff)

@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chapters,DURATION,frameAt,factAt,cameraAt} from '../site/src/scene/timeline.ts';
 
-test('each chapter has a still strictly inside it',()=>{
+test('each chapter has a still in it',()=>{
   assert.deepEqual(chapters.map(c=>c.start),[0,5,9,16,21]);
   chapters.forEach((c,i)=>assert.equal(frameAt(c.still).chapter,i));
 });
 test('the question arrives before the passages lift',()=>{
+  assert.equal(frameAt(0).preview,1);
+  assert(frameAt(6.4).preview>0);
+  assert.equal(frameAt(9).preview,0);
   assert.equal(frameAt(6.4).sentence,1);
   assert.equal(frameAt(6.4).query,0);
   assert.equal(frameAt(9).arrival,1);
@@ -28,7 +31,7 @@ test('the winner returns to its valley before its source opens',()=>{
 });
 test('the lens, question and every lamp meet the opening at the loop',()=>{
  const a=frameAt(0),b=frameAt(DURATION);
- for(const key of ['flyby','shade','opening','valley','ignition','query','sentence','answer','labels'])assert.equal(a[key],b[key]);
+ for(const key of ['preview','flyby','shade','opening','valley','ignition','query','sentence','answer','labels'])assert.equal(a[key],b[key]);
  for(const rank of [-1,0,1,2])assert.deepEqual(factAt(a,0,rank),factAt(b,0,rank));
 });
 

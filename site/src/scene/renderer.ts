@@ -93,7 +93,8 @@ export async function createRenderer(
   const viewport = new THREE.Vector2(),
     ties = [0, 1, 2].map((i) => makeThread(i, viewport, true));
   const links = [0, 1, 2].map((i) => makeThread(i, viewport));
-  [...ties, ...links].forEach((t) => scene.add(t.mesh));
+  const openingTether = makeThread(0, viewport, true);
+  [...ties, ...links, openingTether].forEach((t) => scene.add(t.mesh));
   const origins = data.facts.map((f) =>
     f.place ? ground.anchor(f.place) : new THREE.Vector3(),
   );
@@ -238,6 +239,17 @@ export async function createRenderer(
         depth,
       ),
     );
+    const preview = margins.film ? f.preview : 0;
+    if (preview > 0) {
+      const phone = width / height < 0.89;
+      const y = THREE.MathUtils.clamp(
+        height * (phone ? 0.43 : 0.38),
+        Math.min(margins.top + 38, height - margins.bottom - 36),
+        height - margins.bottom - 36,
+      );
+      redPoint.lerp(world(phone ? 0.63 : 0.65, y / height, depth), preview);
+    }
+    const queryLight = Math.max(f.query, preview);
     const ray = scratch.copy(redPoint).sub(eye);
     const elevation = data.facts[hits[0]].place ? winner.y : 0;
     const scale = (elevation - eye.y) / Math.min(-1, ray.y);
@@ -255,6 +267,11 @@ export async function createRenderer(
     renderer.render(terrain, camera);
     renderer.clearDepth();
     for (const [i, p] of sockets) origins[i].copy(world(p.x, p.y, 185));
+    openingTether.mesh.visible = preview > 0.01;
+    openingTether.uniforms.start.value.copy(winner);
+    openingTether.uniforms.end.value.copy(redPoint);
+    openingTether.uniforms.reach.value = 1;
+    openingTether.uniforms.opacity.value = preview;
     const marks: Measurements["hits"] = [];
     origins.forEach((origin, i) => {
       const rank = hits.indexOf(i),
@@ -271,7 +288,7 @@ export async function createRenderer(
         scratch.lerp(raised[rank + 1], point.lift);
         scratch.y += Math.sin(point.lift * Math.PI) * 18;
         size = THREE.MathUtils.lerp(size, width < 700 ? 48 : 70, point.lift);
-        if (rank === 0) size += 20 * f.labels + 26 * f.valley;
+        if (rank === 0) size += 20 * f.labels + 26 * f.valley + 20 * preview;
         const path = ties[rank];
         path.mesh.visible = point.lift > 0.012;
         path.uniforms.start.value.copy(origin);
@@ -287,7 +304,7 @@ export async function createRenderer(
       }
       lamps.set(i, scratch, size);
     });
-    lamps.set(n, redPoint, (width < 700 ? 76 : 116) * f.query, 2);
+    lamps.set(n, redPoint, (width < 700 ? 76 : 116) * queryLight, 2);
     lamps.set(n + 1, origins[hits[0]], 145 * f.valley, 3);
     lamps.update();
     renderer.render(scene, camera);
@@ -356,11 +373,11 @@ export async function createRenderer(
       ratio = density;
       renderer.setPixelRatio(density);
       lamps.points.material.uniforms.density.value = density;
-      [...ties, ...links].forEach((t) => (t.uniforms.density.value = density));
+      [...ties, ...links, openingTether].forEach((t) => (t.uniforms.density.value = density));
       resize(width, height, margins, true);
     },
     dispose() {
-      [...ties, ...links].forEach((t) => t.dispose());
+      [...ties, ...links, openingTether].forEach((t) => t.dispose());
       lamps.dispose();
       ground.dispose();
       sky.geometry.dispose();

@@ -8,6 +8,8 @@ import '../scene/annotations.css';
 import relief from '../data/relief_profile.json';
 const {film}=config;
 const first=data.questions[0];
+const questionLabels: Record<string, string> = film.questionLabels;
+const questionGlosses: Record<string, string> = film.questionGlosses;
 ---
 <section id="film" aria-labelledby="film-title" tabindex="0">
 <div class="film-screen">
@@ -17,8 +19,11 @@ const first=data.questions[0];
  <div class="relief-ranks">{hits.map((f,k)=><div class="relief-tick"><b>{k===0 ? "Closest · " : (k+1)+". "}{lampName(f)}</b><small>Distance {q.hits[k].distance.toFixed(3)}</small></div>)}</div>
  <div class="relief-answer"><small>Closest passage · {hits[0].place?.name??hits[0].topic}</small><p>{hits[0].answer}</p><a href={hits[0].sources[0].url}>{hits[0].sources[0].publisher}</a></div></div>})}</div>
  <div class="film-copy"><p class="kicker">A field guide to meaning</p><h1 id="film-title">Ask Nepal</h1>
- {film.chapters.map((c,i)=><div class="film-cue" hidden={i!==0}><h2>{c.title}</h2><p>{c.detail}</p></div>)}
- <label class="take js-only" for="take">Film question</label><select class="js-only" id="take" aria-label="Film question">{data.questions.map(q=><option value={q.id} lang={q.group==='nepali'?'ne':'en'}>{q.question}</option>)}</select>
+ {data.questions.map((q,i)=><div class="film-ask" data-opening-question={q.id} hidden={i!==0}>
+   <p lang={q.group==='nepali'?'ne':'en'}>{q.question}</p>
+   {questionGlosses[q.id] && <p class="question-gloss">{questionGlosses[q.id]}</p>}
+ </div>)}
+ <label class="take js-only" for="take">Film question</label><select class="js-only" id="take" aria-label="Film question">{data.questions.map(q=><option value={q.id}>{questionLabels[q.id] ?? q.question}</option>)}</select>
  </div>
  <div class="film-path" aria-hidden="true"><span>Question</span><span>Router</span><span>Search</span><span>Three facts</span><span>Answer</span></div>
  <div class="transport"><button class="js-only" type="button" data-play aria-label="Pause film">Pause</button>

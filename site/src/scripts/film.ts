@@ -21,7 +21,7 @@ const stills = art.querySelector<HTMLElement>('.film-stills')!;
 const button = root.querySelector<HTMLButtonElement>('[data-play]')!;
 const range = root.querySelector<HTMLInputElement>('input')!;
 const label = root.querySelector('output')!;
-const cues = [...root.querySelectorAll<HTMLElement>('.film-cue')];
+const openingQuestions = root.querySelectorAll<HTMLElement>('[data-opening-question]');
 const { duration, chapters } = config.film;
 const parameter = new URLSearchParams(location.search).get('film');
 const capture = parameter !== null && parameter.trim() !== '' && Number.isFinite(Number(parameter));
@@ -146,7 +146,6 @@ function updateCopy() {
   const i = chapters.findLastIndex((c) => time >= c.start);
   if (current !== i) {
     current = i; root.dataset.chapter=String(i);
-    cues.forEach((cue, j) => (cue.hidden = j !== i));
     label.textContent = chapters[i].label;
   }
   if (fallback) {
@@ -396,6 +395,8 @@ function selectTranscript() {
 }
 selectTranscript();
 picker.addEventListener('change', () => {
+  for (const question of openingQuestions)
+    question.hidden = question.dataset.openingQuestion !== picker.value;
   stopReading?.();
   images.clear(); requestedStill='';
   selectTranscript();

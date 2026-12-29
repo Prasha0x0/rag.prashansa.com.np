@@ -14,10 +14,10 @@
     "scholarly_or_reference": 98
   },
   "source_kinds_basis": "Counts citation entries in the final corpus by publisher type. Repeated citations are counted separately. Coordinate references are excluded.",
-  "method": "I read dated web sources one by one for every corrected and dropped record and for 40 confirmed records. The confirmed sample used Python random.Random(7).sample on ascending confirmed IDs before edits. I compared all questions and original answers with the 200 input pairs.",
+  "method": "Every record was compared with dated web sources, in four batches. A separate second pass opened the sources of 125 records again: all corrections, the dropped one and 40 confirmed ones. The confirmed sample used Python random.Random(7).sample on ascending confirmed IDs before edits. All questions and original answers were compared with the 200 input pairs.",
   "limitations": [
-    "No historian or official reviewed the audit.",
-    "The 75 confirmed records outside the sample did not receive an independent source check.",
+    "No historian, official or native speaker of Nepali has reviewed the facts or the questions yet.",
+    "The 75 confirmed records outside the sample were covered by the first pass.",
     "The review uses published records and online references available on the audit date. Some statistics describe earlier reporting periods."
   ],
   "confirmed_sample_seed": 7,

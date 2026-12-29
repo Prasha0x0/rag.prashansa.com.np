@@ -6,7 +6,7 @@ import numpy as np
 
 from .embedding import Encoder
 
-REFUSAL = "I have no fact about this"
+REFUSAL = "I found no fact that is close enough"
 
 
 class Index:
