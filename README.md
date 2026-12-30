@@ -28,7 +28,7 @@ Start the local API with `uv run uvicorn ask_nepal.api:create_app --factory`. Se
 
 ## Reproduce the measurements
 
-1. Place the four reviewed batches in `data/parts/` and the completed audit at `results/facts_audit.json`. The audit's `counts` object gives totals for confirmed, corrected and dropped facts. Inspect the multilingual labels against the final answers. `uv run ask-nepal-join` can check and join the batches on its own.
+1. Place the four checked batches in `data/parts/` and the completed audit at `results/facts_audit.json`. The audit's `counts` object gives totals for confirmed, corrected and dropped facts. Inspect the multilingual labels against the final answers. `uv run ask-nepal-join` can check and join the batches on its own.
 2. Run `uv run --locked ask-nepal-refresh`. It joins the batches, checks the labels, loads both models and exports the reports. The large comparison uses the full-precision ONNX model and downloads its external weights. Run the refresh again and use `git diff --exit-code -- results site/src/data figures` against the first saved run to check reproducibility.
 3. Run `uv run --locked pytest -q`. The release check compares the exported site data byte for byte with the reports and verifies the input digests.
 

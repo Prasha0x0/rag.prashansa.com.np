@@ -62,7 +62,7 @@ def join(root):
             if tuple(map(int, p.stem.split("-")[1:])) == (start, end)
         ]
         if len(matches) != 1:
-            raise ValueError(f"Expected one reviewed file for IDs {start} through {end}")
+            raise ValueError(f"Expected one batch file for IDs {start} through {end}")
         batch = sorted(rows(matches[0]), key=lambda r: r["id"])
         if [r["id"] for r in batch] != list(range(start, end + 1)):
             raise ValueError(f"Incorrect batch IDs in {matches[0].name}")
