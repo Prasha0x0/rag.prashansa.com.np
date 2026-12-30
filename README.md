@@ -2,6 +2,8 @@
 
 # Ask Nepal
 
+[Live site](https://rag.prashansa.com.np) · [WIA](https://wia.prashansa.com.np) · [Portfolio](https://prashansa.com.np)
+
 The benchmark uses 260 questions to test whether search can find an answer about Nepal. It includes 60 questions the collection cannot answer. An answer can be wrong even when the nearest passage sounds relevant. The question counts and split are in [the benchmark manifest](results/question_set.json).
 
 <!-- retrieval-start -->
