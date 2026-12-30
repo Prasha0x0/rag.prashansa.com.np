@@ -229,6 +229,10 @@ footer {
   justify-content: center;
 }
 .mast button:is(#theme-toggle, #still-toggle):not([hidden]) { display: inline-flex; }
+.js .mast:not([data-film-header]) button:is(#theme-toggle, #still-toggle)[hidden] {
+  display: inline-flex !important;
+  visibility: hidden;
+}
 .mast button svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
 .mast #still-toggle {
   position: relative;

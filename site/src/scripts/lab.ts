@@ -1,6 +1,6 @@
 import { decisionText } from "./lab-decision";
+import { labDiagram } from "./lab-diagram";
 import { readAloud } from "./read-aloud";
-import { separation } from "../scene/separation";
 import spec from "../data/encoder.json";
 import labURL from "../data/lab.json?url";
 import filmURL from "../data/film.json?url";
@@ -17,23 +17,46 @@ const picker = get<HTMLSelectElement>("prepared"),
 const exampleButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
 const wording = get<HTMLInputElement>("prepared-search");
 const language = get<HTMLSelectElement>("prepared-language");
+const browser = document.querySelector<HTMLDetailsElement>(".prepared-browser")!;
+const options = get<HTMLTemplateElement>("prepared-options");
 type Prepared = {
-  threshold: number;
   questions: (Query & { fact_ids: number[] })[];
 };
 type Film = typeof import("../data/film.json");
-const [prepared, film]: [Prepared, Film] = (await Promise.all(
-  ["/prepared.json", filmURL].map(async (url) => {
-    const response = await fetch(url);
-    if (!response.ok) throw Error("The passage index could not be loaded.");
-    return response.json();
-  }),
-)) as [Prepared, Film];
-const byId = new Map(film.facts.map((f) => [f.id, f]));
+const initial = JSON.parse(stage.dataset.initial!) as Prepared["questions"][number];
+const threshold = Number(stage.dataset.threshold);
+const byId = new Map<number, Film["facts"][number]>();
+let preparedRequest: Promise<Prepared> | undefined;
+let filmRequest: Promise<Film> | undefined;
+let separation: typeof import("../scene/separation").separation;
+async function fetchData<T>(url: string): Promise<T> {
+  const response = await fetch(url);
+  if (!response.ok) throw Error("The passage index could not be loaded.");
+  return response.json();
+}
+function loadPrepared() {
+  return preparedRequest ??= fetchData<Prepared>("/prepared.json").catch((error) => {
+    preparedRequest = undefined;
+    throw error;
+  });
+}
+function loadFilm() {
+  return filmRequest ??= Promise.all([
+    fetchData<Film>(filmURL),
+    import("../scene/separation"),
+  ]).then(([film, labels]) => {
+    for (const fact of film.facts) byId.set(fact.id, fact);
+    separation = labels.separation;
+    return film;
+  }).catch((error) => {
+    filmRequest = undefined;
+    throw error;
+  });
+}
 let lab: Lab | undefined;
-let query: Query,
-  accepted = false,
-  knownUnsupported = false,
+let query: Query = initial,
+  accepted = 1 - initial.hits[0].distance >= threshold,
+  knownUnsupported = !initial.fact_ids.length,
   frame = 0,
   encoder: Encoder | undefined,
   loading: AbortController | undefined;
@@ -57,7 +80,7 @@ function results(q: Query, knownMissing: boolean) {
   for (const button of exampleButtons)
     button.setAttribute("aria-pressed", String(button.dataset.example === q.id));
   knownUnsupported = knownMissing;
-  accepted = 1 - q.hits[0].distance >= prepared.threshold;
+  accepted = 1 - q.hits[0].distance >= threshold;
   const place = byId.get(q.hits[0].id)!.place;
   get("position").textContent = place
     ? place.name +
@@ -79,7 +102,7 @@ function results(q: Query, knownMissing: boolean) {
   get("asked").textContent = q.question;
   get("asked").lang = q.group === "nepali" ? "ne" : "en";
   get("decision").textContent = decisionText(
-    1 - q.hits[0].distance, prepared.threshold, knownMissing,
+    1 - q.hits[0].distance, threshold, knownMissing,
   );
   const rows = q.hits.map((h) => {
     const f = byId.get(h.id)!,
@@ -127,77 +150,22 @@ lift.oninput = () => {
   describeLift(value);
   void view(9 + (3 * value) / 100);
 };
-function staticView(t: number) {
-  const ns = "http://www.w3.org/2000/svg",
-    svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 600 340");
-  svg.setAttribute("role", "img");
-  svg.setAttribute(
-    "aria-label",
-    "Three passages tethered to their places. The topic register holds passages without a single location.",
+function staticView(time: number) {
+  stage.innerHTML = labDiagram([...byId.values()], query, time);
+}
+function finishStaticView() {
+  const fact = byId.get(query.hits[0].id)!;
+  const summary = document.createElement("div");
+  summary.className = "fallback-answer";
+  const source = document.createElement("a");
+  source.href = fact.sources[0].url;
+  source.textContent = fact.sources[0].publisher;
+  summary.append(
+    textNode("b", "Closest passage · " + fact.question),
+    textNode("p", fact.answer),
+    source,
   );
-  const located = film.facts.flatMap((f) => (f.place ? [f.place] : []));
-  const west = Math.min(...located.map((p) => p.lon)),
-    east = Math.max(...located.map((p) => p.lon));
-  const south = Math.min(...located.map((p) => p.lat)),
-    north = Math.max(...located.map((p) => p.lat));
-  const register = film.facts
-    .filter((f) => !f.place)
-    .sort((a, b) => a.topic.localeCompare(b.topic, "en") || a.id - b.id);
-  const pca = [
-    query.point,
-    ...query.hits.map((h) => film.facts.find((f) => f.id === h.id)!.point),
-  ];
-  const extent = (k: number) => [
-    Math.min(...pca.map((p) => p[k])),
-    Math.max(...pca.map((p) => p[k])),
-  ];
-  const [xmin, xmax] = extent(0),
-    [ymin, ymax] = extent(1);
-  function projected(p: readonly number[]) {
-    return [
-      160 + (280 * (p[0] - xmin)) / Math.max(0.0001, xmax - xmin),
-      100 - (75 * (p[1] - ymin)) / Math.max(0.0001, ymax - ymin),
-    ];
-  }
-  const lift = Math.max(0, Math.min(1, (t - 9) / 3));
-  function circle(x: number, y: number, r: number, color: string) {
-    const c = document.createElementNS(ns, "circle");
-    Object.entries({ cx: x, cy: y, r, fill: color }).forEach(([k, v]) =>
-      c.setAttribute(k, String(v)),
-    );
-    svg.append(c);
-  }
-  film.facts.forEach((f) => {
-    const index = f.place ? -1 : register.indexOf(f),
-      home = f.place
-        ? [
-            24 + (552 * (f.place.lon - west)) / (east - west),
-            265 - (135 * (f.place.lat - south)) / (north - south),
-          ]
-        : [24 + (552 * (index % 48)) / 47, 300 + 5 * Math.floor(index / 48)];
-    const rank = query.hits.findIndex((h) => h.id === f.id);
-    if (rank < 0) {
-      circle(home[0], home[1], 2, "#efd39b");
-      return;
-    }
-    const p = projected(f.point),
-      x = home[0] + lift * (p[0] - home[0]),
-      y = home[1] + lift * (p[1] - home[1]);
-    const line = document.createElementNS(ns, "line");
-    Object.entries({
-      x1: home[0],
-      y1: home[1],
-      x2: x,
-      y2: y,
-      stroke: "#e4b76a",
-    }).forEach(([k, v]) => line.setAttribute(k, String(v)));
-    svg.append(line);
-    circle(x, y, rank === 0 ? 8 : 5, "#ffd588");
-  });
-  const q = projected(query.point);
-  if (lift > 0) circle(q[0], q[1], 6, "#ee695a");
-  stage.replaceChildren(svg);
+  stage.append(summary);
 }
 const scheme=matchMedia('(prefers-color-scheme:dark)');
 function lightScene(){
@@ -210,8 +178,10 @@ new MutationObserver(lightScene).observe(document.documentElement,{attributes:tr
 async function ensureScene() {
   if (drawing) return drawing;
   drawing = (async () => {
-    const { createScene } = await import("../scene/scene");
+    const film = await loadFilm();
     const canvas = document.createElement("canvas");
+    if (!canvas.getContext("webgl2", { antialias: false })) return;
+    const { createScene } = await import("../scene/scene");
     stage.append(canvas);
     try {
       scene = createScene(canvas, { facts: film.facts, questions: [query] });
@@ -226,91 +196,127 @@ async function ensureScene() {
     stage.querySelector(":scope > svg")?.remove();
     scene.setQuality({ detail: "low", pixelRatio: 0.7 });
     const resize = () => scene?.resize(stage.clientWidth, stage.clientHeight);
-    new ResizeObserver(resize).observe(stage);
+    const observer = new ResizeObserver(resize);
+    observer.observe(stage);
     resize();lightScene();
     canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
-      cancelAnimationFrame(frame);
+      observer.disconnect();
       scene?.dispose();
       scene = undefined;
-      staticView(13.4);
+      canvas.remove();
+      staticView(sceneTime);
     });
-  })();
+  })().catch((error) => {
+    drawing = undefined;
+    throw error;
+  });
   return drawing;
 }
 async function view(kind: View) {
   currentView = kind;
   const ticket = ++viewRevision;
   cancelAnimationFrame(frame);
-  await ensureScene();
+  try {
+    await ensureScene();
+  } catch {
+    if (ticket === viewRevision)
+      get("lab-update").textContent = "The diagram could not load. The passages are still available below.";
+    return;
+  }
   if (ticket !== viewRevision) return;
   const end = accepted && !knownUnsupported ? 19.3 : 13.4;
   const finish = typeof kind === "number" ? kind
     : kind === "land" ? 3.8
     : kind === "space" ? 13.4
     : end;
-  if (!scene) {
-    const time = finish === 19.3 ? 3.8 : finish;
-    staticView(time);
+  scene?.setQuery(query);
+  const draw = (time: number) => {
+    if (scene) scene.seek(time);
+    else staticView(time);
     indicate(time);
-    return;
-  }
-  scene.setQuery(query);
-  if (
-    kind !== "follow" ||
-    document.documentElement.hasAttribute("data-still")
-  ) {
-    scene.seek(finish);
-    indicate(finish);
+  };
+  const complete = () => {
+    draw(finish);
+    if (!scene && kind === "follow") finishStaticView();
+  };
+  if (kind !== "follow" || document.documentElement.hasAttribute("data-still")) {
+    complete();
     return;
   }
   const start = performance.now();
+  draw(5.65);
   function animate(now: number) {
     if (ticket !== viewRevision) return;
     const seconds = Math.min(end, 5.65 + ((now - start) / 1000) * 1.65);
-    scene?.seek(seconds);
-    indicate(seconds);
-    if (seconds < end) frame = requestAnimationFrame(animate);
+    if (seconds >= end) complete();
+    else {
+      draw(seconds);
+      frame = requestAnimationFrame(animate);
+    }
   }
   frame = requestAnimationFrame(animate);
 }
 const stopReading = readAloud(get<HTMLButtonElement>("listen"), () => {
-  const fact = byId.get(query.hits[0].id)!;
-  return fact.answer + " Source: " + fact.sources[0].publisher;
+  const closest = get("ranked").firstElementChild;
+  return (closest?.querySelector("p")?.textContent ?? "")
+    + " Source: " + (closest?.querySelector("a")?.textContent ?? "");
 });
-function select(id: string, play: boolean) {
-  const q = prepared.questions.find((q) => q.id === id);
-  if (!q) return;
-  picker.value = q.id;
-  results(q, !q.fact_ids.length);
-  if (play) void view("follow");
-}
 const typedEntryKey = "askNepalTyped";
 function restoreTyped(): Query | undefined {
   const stored = history.state?.[typedEntryKey] as Query | undefined;
   if (stored?.id === "typed" && typeof stored.question === "string"
-    && stored.point?.length === 3 && stored.hits?.length === 3
-    && stored.hits.every(({ id }) => byId.has(id)))
+    && stored.point?.length === 3 && stored.hits?.length === 3)
     return stored;
 }
-const requested = new URLSearchParams(location.search).get("q");
-const restored = !requested && restoreTyped();
-if (restored) {
-  picker.value = "";
-  results(restored, false);
-  void view("space");
-} else {
-  select(
-    requested && prepared.questions.some((q) => q.id === requested)
-      ? requested
-      : picker.dataset.initial!,
-    Boolean(requested),
-  );
-  if (!requested && picker.dataset.initial !== film.questions[0].id) staticView(13.4);
+async function select(id: string, ticket: number, record = false) {
+  try {
+    const [prepared] = await Promise.all([loadPrepared(), loadFilm()]);
+    if (ticket !== searchRevision) return;
+    const q = prepared.questions.find((q) => q.id === id);
+    if (!q) return;
+    if (record) pushResult(q.id);
+    picker.value = q.id;
+    results(q, !q.fact_ids.length);
+    get("lab-update").textContent = "";
+    void view(record ? "follow" : "space");
+  } catch {
+    if (ticket === searchRevision) {
+      picker.value = query.id === "typed" ? "" : query.id;
+      get("lab-update").textContent = "That example could not load. Try choosing it again.";
+    }
+  }
 }
-function updateAddress(id?: string, typed?: Query) {
+async function restoreResult(traversing = false) {
+  const ticket = ++searchRevision;
+  if (traversing) {
+    viewRevision++;
+    cancelAnimationFrame(frame);
+    searchStatus.textContent = "";
+    get("lab-update").textContent = "";
+  }
+  const requested = new URLSearchParams(location.search).get("q");
+  if (requested && requested !== initial.id
+    && options.content.querySelector('option[value="' + CSS.escape(requested) + '"]')) {
+    await select(requested, ticket);
+    return;
+  }
+  const restored = !requested && restoreTyped();
+  if (!restored && !traversing) return;
+  const previous = restored || initial;
+  try {
+    await loadFilm();
+    if (ticket !== searchRevision || !previous.hits.every(({ id }) => byId.has(id))) return;
+    picker.value = restored ? "" : initial.id;
+    results(previous, !restored && !initial.fact_ids.length);
+    void view("space");
+  } catch {
+    if (ticket === searchRevision)
+      get("lab-update").textContent = "The previous result could not load. Try refreshing this page.";
+  }
+}
+function pushResult(id?: string, typed?: Query) {
   const url = new URL(location.href);
-  url.pathname = "/lab/";
   if (id) url.searchParams.set("q", id);
   else url.searchParams.delete("q");
   url.hash = "";
@@ -318,26 +324,36 @@ function updateAddress(id?: string, typed?: Query) {
   const state = { ...history.state };
   if (typed) state[typedEntryKey] = typed;
   else delete state[typedEntryKey];
-  history.replaceState(state, "", url);
+  history.pushState(state, "", url);
 }
 function choosePrepared(id: string) {
   if (!id) return;
-  searchRevision++;
+  const ticket = ++searchRevision;
   searchStatus.textContent = "";
-  updateAddress(id);
-  select(id, true);
+  if (id === query.id) {
+    pushResult(id);
+    get("lab-update").textContent = "";
+    void view("follow");
+  } else {
+    get("lab-update").textContent = "Loading the example…";
+    void select(id, ticket, true);
+  }
 }
 picker.onchange = () => choosePrepared(picker.value);
 
-const groups = [...picker.querySelectorAll("optgroup")].map((group) => ({
+const readGroups = () => [...options.content.querySelectorAll("optgroup")].map((group) => ({
   label: group.label,
   id: group.dataset.group,
-  options: [...group.querySelectorAll("option")],
+  // Filtering moves these copies into the picker. History still reads the template.
+  options: [...group.querySelectorAll("option")].map(
+    option => option.cloneNode(true) as HTMLOptionElement,
+  ),
 }));
+let groups: ReturnType<typeof readGroups> | undefined;
 const placeholder = picker.querySelector<HTMLOptionElement>('option[value=""]')!;
 function filterPrepared() {
   const search = wording.value.normalize("NFC").trim().toLowerCase().split(/\s+/);
-  const matches = groups.flatMap(({ label, id, options }) => {
+  const matches = (groups ??= readGroups()).flatMap(({ label, id, options }) => {
     if (language.value && language.value !== id) return [];
     const found = options.filter((option) => {
       const words = (label + " " + option.textContent).normalize("NFC").toLowerCase();
@@ -357,10 +373,13 @@ function filterPrepared() {
     : count === 1 ? "1 matching question." : count + " matching questions.";
 }
 wording.oninput = language.onchange = filterPrepared;
+browser.ontoggle = () => {
+  if (browser.open && !groups) filterPrepared();
+};
 for (const button of exampleButtons)
   button.onclick = () => {
     wording.value = language.value = "";
-    filterPrepared();
+    if (groups) filterPrepared();
     choosePrepared(button.dataset.example!);
   };
 
@@ -437,7 +456,7 @@ get<HTMLFormElement>("ask-form").onsubmit = async (e) => {
   const viewAtSubmission = viewRevision;
   searchStatus.textContent = "Searching for the closest passages…";
   try {
-    const vector = await encoder.encode(text);
+    const [vector] = await Promise.all([encoder.encode(text), loadFilm()]);
     if (ticket !== searchRevision) return;
     const viewChanged = viewAtSubmission !== viewRevision;
     const point = index.projection.axes.map((axis) =>
@@ -457,7 +476,7 @@ get<HTMLFormElement>("ask-form").onsubmit = async (e) => {
       point,
       hits,
     };
-    updateAddress(undefined, typed);
+    pushResult(undefined, typed);
     picker.value = "";
     results(typed, false);
     searchStatus.textContent = "Search complete.";
@@ -485,3 +504,7 @@ window.addEventListener("pagehide", () => {
 for (const id of ["prepared", "prepared-search", "prepared-language", "follow", "space", "land", "lift", "load"])
   get<HTMLButtonElement>(id).disabled = false;
 for (const button of exampleButtons) button.disabled = false;
+if (browser.open) filterPrepared();
+
+void restoreResult();
+window.addEventListener("popstate", () => void restoreResult(true));

@@ -43,6 +43,13 @@ html:not(.js) .js-only, [hidden]{display:none!important}
 .field{align-self:start;position:sticky;top:1rem}.field p{font-size:.9rem}
 #lab-stage{position:relative;aspect-ratio:4/3;background:#192237;overflow:hidden}
 #lab-stage>picture,#lab-stage>picture img,#lab-stage>canvas,#lab-stage>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fallback-answer {
+  position:absolute;inset:5% 5% auto;max-height:60%;overflow:auto;
+  border-left:4px solid #ffd78f;background:#121b2d;color:#fff4da;
+  padding:.65em .85em;font-size:.9rem;
+}
+.fallback-answer p {margin:.25em 0}
+.fallback-answer a {color:#ffe1ac;display:inline-block;min-height:24px}
 .views{display:flex;gap:.4rem;flex-wrap:wrap;margin:.65rem 0}
 .views button{font-size:.88rem;min-height:44px}
 .matches h2{font-size:clamp(1.4rem,2.7vw,2.5rem);max-width:100%;line-height:1.35}
@@ -84,8 +91,8 @@ html:not(.js) :is(.lift-control,.field .views,.type-question){display:none}
 .paper-ground details:not([open]) > :not(summary){display:none}
 
 @media screen {
-  .register-section {content-visibility:auto;contain-intrinsic-size:auto 65rem}
   .ink-band .spread > a {display:inline-flex;align-items:center;min-height:44px}
+  /* Lay out every group so the first End key uses the full register height. */
   .register-section + .register-section {margin-top:1.5rem}
   .register {table-layout:fixed;overflow-wrap:anywhere}
   /* Keep the review's true height as the following ink band approaches the viewport. */
@@ -113,10 +120,13 @@ html:not(.js) :is(.lift-control,.field .views,.type-question){display:none}
 }
 
 .prepared-questions h2 {font-size:1.3rem;margin:1.25rem 0 .5rem}
-.example-buttons {display:flex;flex-wrap:wrap;gap:.4rem}
+.example-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+@media (min-width: 700px) {
+  .example-buttons {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 .example-buttons button {
-  min-height:44px;padding:.45em .7em;border:1px solid var(--line);
-  background:var(--paper);color:var(--ink);font:600 .87rem var(--font);
+  min-height:3.75rem;padding:.45em .7em;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);font:600 .87rem/1.25 var(--font);
 }
 .example-buttons button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
 .prepared-browser summary {min-height:44px;padding:.65em 0;font-weight:650;cursor:pointer}
@@ -124,3 +134,4 @@ html:not(.js) :is(.lift-control,.field .views,.type-question){display:none}
 .prepared-filters > div:first-child {flex:1 0 min(100%,19rem)}
 .prepared-filters > div:last-child {flex:1 0 min(100%,10rem)}
 #prepared-count:not(:empty) {margin:.55rem 0;font-size:.85rem;color:var(--muted)}
+#lab-update:empty {display:none}

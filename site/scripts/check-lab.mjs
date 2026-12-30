@@ -4,6 +4,16 @@ import {withBrowser} from './preview.mjs';
 const miss=JSON.parse(await readFile('src/data/typed_miss.json'));
 const lab=JSON.parse(await readFile('src/data/lab.json'));
 const spec=JSON.parse(await readFile('src/data/encoder.json'));
+const film=JSON.parse(await readFile('src/data/film.json'));
+async function expectPrepared(page, path, question, selected = question.id) {
+ const url = new URL(page.url());
+ assert.equal(url.pathname, path);
+ assert.equal(url.searchParams.get('q'), question.id);
+ await page.getByRole('heading', { name: question.question, exact: true }).waitFor({ timeout: 5000 });
+ assert.equal(await page.locator('#prepared').inputValue(), selected);
+ const winner = lab.facts.find(fact => fact.id === question.hits[0].id);
+ assert.equal(await page.locator('#ranked li b').first().textContent(), question.hits[0].score.toFixed(3) + ' · ' + winner.question);
+}
 await withBrowser(async(origin,browser)=>{
  const page=await browser.newPage({reducedMotion:'reduce'});
  const requests=[],errors=[];
@@ -14,14 +24,18 @@ await withBrowser(async(origin,browser)=>{
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.error('Policy violation '+e.violatedDirective+' '+e.blockedURI)));
  page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('[W:onnxruntime:Default, cpuid_info.cc:91 LogEarlyWarning] Unknown CPU vendor'))errors.push(m.text())});
- const res=await page.goto(origin+'/lab/');
+ await page.goto(origin+'/');
+ const [res] = await Promise.all([
+   page.waitForResponse(response => response.url() === origin+'/lab/' && response.request().isNavigationRequest()),
+   page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'lab'}).click(),
+ ]);
  const policy=res.headers()['content-security-policy'];
  assert.ok(policy.includes("'wasm-unsafe-eval'"),'Missing lab WebAssembly policy');
  for(const path of ['/','/paper/','/facts/','/about/','/missing-page']){
    const r=await page.request.get(origin+path);
    assert.ok(!r.headers()['content-security-policy']?.includes('wasm-unsafe-eval'));
  }
- await page.waitForFunction(()=>document.querySelector('#prepared').onchange);
+ await page.waitForFunction(()=>document.querySelector('#prepared')?.onchange);
  await page.locator('#lift').focus();
  await page.locator('#lift').evaluate((el) => el.addEventListener('input', () => {
    el.dataset.keyboardValue = el.getAttribute('aria-valuetext');
@@ -29,6 +43,7 @@ await withBrowser(async(origin,browser)=>{
  await page.keyboard.press('Home');
  assert.equal(await page.locator('#lift').getAttribute('data-keyboard-value'),'At their places');
  await page.locator('.prepared-browser summary').click();
+ await page.waitForFunction(count=>document.querySelectorAll('#prepared optgroup option').length===count,lab.questions.length);
  assert.equal(await page.locator('#prepared optgroup option').count(),lab.questions.length);
  await page.selectOption('#prepared-language','nepali');
  assert.equal(await page.locator('#prepared optgroup option').count(),60);
@@ -39,6 +54,7 @@ await withBrowser(async(origin,browser)=>{
  assert.equal(await page.locator('#prepared-count').textContent(),'No prepared questions match.');
  const ceremonial = lab.questions.find(q => q.id === 'reworded-052');
  await page.getByRole('button',{name:'Ceremonial leadership'}).click();
+ await page.getByRole('heading',{name:ceremonial.question,exact:true}).waitFor();
  assert.equal(await page.locator('#prepared optgroup option').count(),lab.questions.length);
  assert.equal(new URL(page.url()).searchParams.get('q'),ceremonial.id);
  assert.match(await page.locator('#decision').textContent(),/^The top match fell below the cutoff.*0\.794989.*0\.800048/);
@@ -47,6 +63,34 @@ await withBrowser(async(origin,browser)=>{
  await page.selectOption('#prepared',lake.id);
  await page.getByText(/False acceptance\./).waitFor();
  assert.equal(new URL(page.url()).searchParams.get('q'),lake.id);
+ await page.goBack();
+ await expectPrepared(page, '/lab/', ceremonial);
+ await page.goForward();
+ await expectPrepared(page, '/lab/', lake);
+ await page.selectOption('#prepared-language', 'nepali');
+ await page.goBack();
+ await expectPrepared(page, '/lab/', ceremonial, '');
+ await page.goForward();
+ await expectPrepared(page, '/lab/', lake, '');
+ const coldLake=await browser.newPage({viewport:{width:390,height:844}});
+ const startup=[];
+ coldLake.on('request', request=>startup.push(new URL(request.url()).pathname));
+ await coldLake.goto(origin+'/lab/lake/');
+ await coldLake.waitForFunction(()=>document.querySelector('#prepared').onchange);
+ await coldLake.waitForLoadState('networkidle');
+ assert.equal(await coldLake.locator('#lab-stage > svg').count(),1);
+ assert.equal(await coldLake.locator('#ranked li').count(),3);
+ assert.equal(await coldLake.locator('#prepared optgroup option').count(),0);
+ assert.equal(await coldLake.locator('#prepared-options').evaluate(el=>el.content.querySelectorAll('option').length),lab.questions.length);
+ assert.ok(!startup.some(path=>/prepared[.]json|film[.].*[.]json|[\/]terrain[\/]|[\/]model[\/]/.test(path)),startup.join('\n'));
+ await coldLake.close();
+ const noScript=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:700}});
+ await noScript.goto(origin+'/lab/lake/');
+ await noScript.getByText(/False acceptance\./).waitFor();
+ assert.equal(await noScript.locator('#ranked li').count(),3);
+ assert.ok(await noScript.locator('#lab-stage > svg').isVisible());
+ assert.equal(await noScript.getByRole('button',{name:'Highest lake'}).count(),0);
+ await noScript.close();
  const lakeRes=await page.goto(origin+'/lab/lake/');
  assert.match(lakeRes.headers()['content-security-policy'], /'wasm-unsafe-eval'/);
  await page.getByText(/False acceptance\./).waitFor();
@@ -54,17 +98,27 @@ await withBrowser(async(origin,browser)=>{
  await page.locator('.prepared-browser summary').click();
  const quake=lab.questions.find(q=>q.fact_ids.includes(43));
  await page.selectOption('#prepared',quake.id);
+ await page.getByRole('heading',{name:quake.question,exact:true}).waitFor();
  assert.equal(new URL(page.url()).searchParams.get('q'),quake.id);
+ await page.selectOption('#prepared',ceremonial.id);
+ await expectPrepared(page, '/lab/lake/', ceremonial);
+ await page.goBack();
+ await expectPrepared(page, '/lab/lake/', quake);
+ await page.goForward();
+ await expectPrepared(page, '/lab/lake/', ceremonial);
+ await page.goBack();
+ await expectPrepared(page, '/lab/lake/', quake);
  await page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'facts'}).click();
  await page.goBack({waitUntil:'commit'});
  assert.equal(new URL(page.url()).searchParams.get('q'),quake.id);
- await page.waitForFunction((name)=>document.querySelector('#asked').textContent===name,quake.question);
+ await page.waitForFunction((name)=>document.querySelector('#asked')?.textContent===name,quake.question);
  await page.reload();
- await page.waitForFunction((name)=>document.querySelector('#asked').textContent===name,quake.question);
+ await page.waitForFunction((name)=>document.querySelector('#asked')?.textContent===name,quake.question);
  if (!(await page.locator('.prepared-browser').evaluate(el=>el.open)))
    await page.locator('.prepared-browser summary').click();
  const borderline=lab.questions.find(q=>q.hits[0].score===lab.threshold&&q.fact_ids.length);
  await page.selectOption('#prepared',borderline.id);
+ await page.getByRole('heading',{name:borderline.question,exact:true}).waitFor();
  const cutoff=lab.threshold.toFixed(6);
  assert.equal(await page.locator('#decision').textContent(),`Meets the cutoff. Closest score ${cutoff} · Cutoff ${cutoff}.`);
  const refused=lab.questions.find(q=>q.group==='no_answer'&&q.route==='out_of_scope');
@@ -72,6 +126,7 @@ await withBrowser(async(origin,browser)=>{
  await page.getByText(/I found no fact that is close enough/).waitFor();
  const nepali=lab.questions.find(q=>q.id==='nepali-009');
  await page.selectOption('#prepared',nepali.id);
+ await page.getByRole('heading',{name:nepali.question,exact:true}).waitFor();
  await page.locator('#space').click();
  await page.waitForFunction(()=>[...document.querySelectorAll('#lab-stage .relief-tick')].every(n=>getComputedStyle(n).visibility==='visible')&&document.querySelectorAll('#lab-stage .relief-tick').length===3);
  await page.locator('#land').click();
@@ -105,6 +160,11 @@ await withBrowser(async(origin,browser)=>{
  assert.equal(await page.locator('#lab-stage .relief-answer:visible a').getAttribute('href'),winner.sources[0].url);
  assert.equal(await page.locator('#position a').getAttribute('href'),winner.place.source);
  assert.ok(await page.locator('#separation').innerText());
+ await page.goto(origin+'/');
+ await page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'lab'}).click();
+ await page.locator('.type-question summary').click();
+ await page.locator('#load').click();
+ await page.locator('#free').waitFor({timeout:180000});
  const capital = 'What is the capital city of Nepal?';
  await page.fill('#free', capital);
  // Submit and change view in the same browser task, before encoding resolves.
@@ -119,9 +179,21 @@ await withBrowser(async(origin,browser)=>{
  assert.equal(await page.locator('#lift').getAttribute('aria-valuetext'), 'Together by meaning');
  assert.equal(await page.locator('#search-status').textContent(), 'Search complete.');
  const typedResults = await page.locator('#ranked li').allTextContents();
+ await page.getByRole('button',{name:'Highest lake'}).click();
+ await page.getByRole('heading',{name:lake.question,exact:true}).waitFor();
+ assert.equal(new URL(page.url()).searchParams.get('q'), lake.id);
+ await page.goBack();
+ await page.getByRole('heading',{name:capital,exact:true}).waitFor();
+ assert.deepEqual(await page.locator('#ranked li').allTextContents(), typedResults);
+ assert.equal(new URL(page.url()).search, '');
+ await page.goForward();
+ await page.getByRole('heading',{name:lake.question,exact:true}).waitFor();
+ await page.goBack();
+ await page.getByRole('heading',{name:capital,exact:true}).waitFor();
  await page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'facts'}).click();
- await page.goBack({waitUntil:'commit'});
- await page.waitForFunction(() => document.querySelector('#prepared').onchange);
+ await page.waitForURL(origin+'/facts/');
+ await page.goBack({waitUntil:'domcontentloaded'});
+ await page.waitForURL(origin+'/lab/');
  await page.getByRole('heading',{name:capital,exact:true}).waitFor();
  assert.deepEqual(await page.locator('#ranked li').allTextContents(), typedResults);
  assert.equal(new URL(page.url()).search, '');
@@ -159,3 +231,44 @@ await withBrowser(async(origin,browser)=>{
  assert.ok(requests.every(url=>new URL(url).origin===origin));
  console.log('Checked 260 prepared questions, filtering, immediate keyboard value, refusal, typed Nepali, Back without BFCache, local cache, CSP and ten vectors. Minimum cosine',Math.min(...cosines));
 });
+
+await withBrowser(async (origin, browser) => {
+ const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+ const errors = [];
+ page.on('pageerror', error => errors.push(error.message));
+ page.on('console', message => {
+   if (message.type() === 'error') errors.push(message.text());
+ });
+ await page.goto(origin + '/lab/');
+ const follow = page.getByRole('button', { name: 'Follow the light' });
+ await follow.focus();
+ await page.keyboard.press('Enter');
+ const stage = page.locator('#lab-stage');
+ const lift = page.locator('#lift');
+ await stage.locator('.fallback-rank').first().waitFor();
+ assert.match(await stage.locator('.fallback-rank').first().textContent(), /^1 · .+/);
+ assert.equal(await stage.locator('.fallback-rank').count(), 3);
+ await page.waitForFunction(() => {
+   const value = document.querySelector('#lift').valueAsNumber;
+   return value > 0 && value < 100;
+ });
+ const answer = stage.locator('.fallback-answer');
+ await answer.waitFor({ timeout: 15000 });
+ const winner = film.facts.find(fact => fact.id === film.questions[0].hits[0].id);
+ assert.equal(await answer.locator('b').textContent(), 'Closest passage · ' + winner.question);
+ assert.equal(await answer.locator('a').getAttribute('href'), winner.sources[0].url);
+ assert.equal(await stage.locator('canvas').count(), 0);
+ await lift.focus();
+ await page.keyboard.press('End');
+ await answer.waitFor({ state: 'hidden' });
+ assert.equal(await lift.getAttribute('aria-valuetext'), 'Together by meaning');
+ await page.keyboard.press('Home');
+ assert.equal(await lift.getAttribute('aria-valuetext'), 'At their places');
+ await page.emulateMedia({ reducedMotion: 'reduce' });
+ await page.waitForFunction(() => document.documentElement.hasAttribute('data-still'));
+ await follow.focus();
+ await page.keyboard.press('Enter');
+ await answer.waitFor({ timeout: 2000 });
+ assert.deepEqual(errors, []);
+ console.log('Checked animated WebGL fallback, named ranks, final source and keyboard controls.');
+}, ['--disable-webgl']);

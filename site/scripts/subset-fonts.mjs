@@ -10,7 +10,7 @@ function words(node) {
       .filter((a) => ['alt', 'aria-label', 'title'].includes(a.name))
       .map((a) => a.value)
       .join(' ') +
-    (node.childNodes ?? []).map(words).join(' ')
+    (node.content?.childNodes ?? node.childNodes ?? []).map(words).join(' ')
   );
 }
 async function text(dir) {

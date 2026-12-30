@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -74,6 +74,10 @@ if (parts.includes('lighthouse')) {
         Object.keys(gates).map((k) => [k, Math.round(100 * lhr.categories[k].score)]),
       );
       console.log(name, scores);
+      if (route.startsWith('/lab/')) {
+        const cls = lhr.audits['cumulative-layout-shift'].numericValue;
+        assert.ok(cls <= 0.1, name + ' cumulative layout shift: ' + cls);
+      }
       for (const k of Object.keys(gates)) assert.ok(scores[k] >= gates[k], k + ' below target');
     } finally {
       chrome.kill();
@@ -128,6 +132,24 @@ if (parts.includes('lighthouse')) {
                 assert.deepEqual(violations.map(v => v.id), [], name + ' ' + theme + ' source review ' + position);
               }
               await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+            }
+          }
+          if (route === '/facts/' && parts.includes('layout')) {
+            const cold = await browser.newPage({ viewport: presets[preset], colorScheme: theme });
+            try {
+              await cold.goto(origin + route, { waitUntil: 'domcontentloaded' });
+              await cold.keyboard.press('End');
+              await cold.waitForFunction(() => scrollY > 0);
+              // Let the browser finish the key scroll and any layout it triggers.
+              await cold.evaluate(() => new Promise(resolve => {
+                document.addEventListener('scrollend', resolve, { once: true });
+                setTimeout(resolve, 250);
+              }));
+              await cold.evaluate(() => document.fonts.ready);
+              const gap = await cold.evaluate(() => document.querySelector('footer').getBoundingClientRect().bottom - innerHeight);
+              assert.ok(Math.abs(gap) <= 2, 'First End left a footer gap of ' + gap + ' px');
+            } finally {
+              await cold.close();
             }
           }
           if (parts.includes('layout'))
@@ -319,6 +341,17 @@ if (parts.includes('lighthouse')) {
               await p.goto(origin + route);
               assert.ok(await p.locator('main h1').textContent());
               assert.equal(await p.locator('#still-toggle').isVisible(), false);
+              if (route === '/facts/') {
+                const facts = JSON.parse(await readFile(new URL('../src/data/facts.json', import.meta.url)));
+                const rows = await p.locator('.register tbody tr').evaluateAll(nodes => nodes.map(row => ({
+                  id: row.id,
+                  links: [...row.querySelectorAll('.sources a')].map(link => link.getAttribute('href')),
+                })));
+                assert.deepEqual(rows, facts.map(fact => ({
+                  id: 'fact-' + fact.id,
+                  links: fact.sources.map(source => source.url),
+                })));
+              }
               if (route === '/') {
                 assert.equal(await p.locator('#take').isVisible(), false);
                 await p.locator('.transcript summary').click();
